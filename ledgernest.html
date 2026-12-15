@@ -1475,7 +1475,7 @@ toggleAcct(c){need('write');const a=acct(c);if(a.sys)throw Error('System account
 post(e){need('write');const d=D();if(!e.date||isNaN(Date.parse(e.date)))throw Error('Enter a valid date');if(d.set.lock&&e.date<=d.set.lock)throw Error('This date falls in a locked period (up to '+d.set.lock+')');
 if(!e.lines||e.lines.length<2)throw Error('A journal entry needs at least two lines');let dr=0,cr=0;e.lines.forEach(l=>{if(!Number.isInteger(l.dr)||!Number.isInteger(l.cr)||l.dr<0||l.cr<0||(l.dr&&l.cr))throw Error('Each line must carry a whole-paise debit or credit');const a=acct(l.c);if(!a||!a.on)throw Error('Unknown or inactive account '+l.c);dr+=l.dr;cr+=l.cr});
 if(dr!==cr||!dr)throw Error('Entry is unbalanced: debits '+dr/100+' and credits '+cr/100+' must match');
-const n={id:uid(),no:'JE-'+String(d.entries.length+1).padStart(4,'0'),status:'POSTED',by:db.session.uid,at:Date.now(),total:dr,...e};d.entries.push(n);audit('POST','entry',n.id,null,{no:n.no,type:n.type,total:dr});save();if(d.set.sheetUrl&&d.set.sheetAuto){setTimeout(()=>B.syncSheet(true).catch(()=>{}),60)}return n},
+const n={id:uid(),no:'JE-'+String(d.entries.length+1).padStart(4,'0'),status:'POSTED',by:db.session.uid,at:Date.now(),total:dr,...e};d.entries.push(n);audit('POST','entry',n.id,null,{no:n.no,type:n.type,total:dr});save();queueSheetSync();return n},
 voucher(v){need('write');const d=D(),t=v.type,line=(c,dr,cr)=>({c,dr,cr});let L=[],meta={};
 if(v.inv&&d.entries.some(e=>!e.revBy&&!e.revOf&&e.type===t&&e.party===(v.party||'')&&e.inv===v.inv))throw Error('Duplicate invoice/reference number "'+v.inv+'" for this party');
 const tdsMap=d.set.tdsCfg||TDS;
@@ -1543,21 +1543,43 @@ bankPost(ac){need('write');const d=D();let n=0;(d.bank||[]).filter(x=>x.ac==ac&&
 tdsPay(f){need('write');const a=P(f.amt);return f.rec?B.post({date:f.date,type:'RECEIPT',party:f.party,narr:'TDS deducted by customer',k:'R-',ka:a,lines:[{c:'1210',dr:a,cr:0},{c:'1100',dr:0,cr:a}]}):B.post({date:f.date,type:'PAYMENT',narr:'TDS challan '+(f.ch||''),lines:[{c:'2120',dr:a,cr:0},{c:f.bank,dr:0,cr:a}]})},
 g2bImport(t){need('write');const j=JSON.parse(t),o=[];((j.data||j).docdata||j.data||{}).b2b?.forEach(s=>s.inv.forEach(i=>{const it=i.items||[i],sm=k=>it.reduce((a,x)=>a+Math.round((x[k]||0)*100),0);o.push({g:s.ctin,n:i.inum,tx:sm('txval'),tax:sm('igst')+sm('cgst')+sm('sgst')})}));if(!o.length)throw Error('No B2B invoices found in this GSTR-2B file');D().g2b=o;audit('GSTR2B','import',null,null,{n:o.length});save();return o.length},
 g2bMatch(){const d=D(),pu=d.entries.filter(e=>e.type=='PURCHASE'&&e.meta),out=[],used=new Set();(d.g2b||[]).forEach(r=>{const e=pu.find(e=>e.gstin==r.g&&e.meta.inv==r.n);if(!e)return out.push([r.g,r.n,'Extra in GSTR-2B, not in books',Pp(r.tx),Pp(r.tax)]);used.add(e.id);const tx=e.meta.c+e.meta.s+e.meta.i;out.push([r.g,r.n,e.meta.tx==r.tx&&tx==r.tax?'Matched':'Mismatch: books '+inr(e.meta.tx)+' taxable, '+inr(tx)+' tax',Pp(r.tx),Pp(r.tax)])});pu.filter(e=>!used.has(e.id)).forEach(e=>out.push([e.gstin||'',e.meta.inv||e.no,'Missing in GSTR-2B: hold the credit',Pp(e.meta.tx),Pp(e.meta.c+e.meta.s+e.meta.i)]));return out},
-saveSheet(f){need('write');const u=(f.url||'').trim();if(u&&!/^https:\/\/script\.google\.com\//i.test(u))throw Error('Enter a valid Google Apps Script Web App URL (https://script.google.com/...)');const s=D().set;s.sheetUrl=u;s.sheetSecret=(f.secret||'').trim();s.sheetAuto=!!f.auto;audit('SHEET_CFG','tenant',S().tid,null,{connected:!!u,auto:!!f.auto});save()},
+saveSheet(f){need('write');const u=(f.url||'').trim();if(u&&!/^https:\/\/script\.google\.com\/macros\/s\//i.test(u))throw Error('Enter a valid Google Apps Script Web App URL (https://script.google.com/macros/s/...)');const s=D().set;s.sheetUrl=u;s.sheetSecret=(f.secret||'').trim();s.sheetAuto=!!f.auto;s.sheetLastError='';audit('SHEET_CFG','tenant',S().tid,null,{connected:!!u,auto:!!f.auto});save()},
 sheetPayload(){const d=D(),accMap=Object.fromEntries(d.acc.map(a=>[a.code,a.name])),stName=(STATES.find(x=>x[0]==d.set.state)||[])[1]||d.set.state;
 const m=B.bal(),sum=t=>d.acc.filter(a=>a.type==t).reduce((s,a)=>s+B.net(a,m),0),inc=sum('I'),exp=sum('E'),g=c=>m[c]||{dr:0,cr:0},nd=c=>g(c).dr-g(c).cr,nc=c=>-nd(c),out=nc('2100')+nc('2101')+nc('2102'),inp=nd('1200')+nd('1201')+nd('1202');
-const entries=[];d.entries.forEach(e=>e.lines.forEach(l=>entries.push([e.no,e.date,VT[e.type]||e.type,e.party||'',e.gstin||'',e.pos||'',e.inv||'',e.due||'',l.c,accMap[l.c]||l.c,l.dr/100,l.cr/100,e.narr||'',e.revBy?'Reversed':e.revOf?'Reversal':'Posted'])));
+const vouchers=d.entries.map(e=>[e.no,e.date,VT[e.type]||e.type,e.party||'',e.gstin||'',e.pos||'',e.inv||(e.meta&&e.meta.inv)||'',e.due||'',(e.meta&&e.meta.hsn)||'',(e.meta&&e.meta.irn)||'',(e.meta&&e.meta.eway)||'',e.meta&&e.meta.tx!=null?e.meta.tx/100:(e.total||0)/100,e.meta&&e.meta.c!=null?e.meta.c/100:0,e.meta&&e.meta.s!=null?e.meta.s/100:0,e.meta&&e.meta.i!=null?e.meta.i/100:0,(e.meta&&e.meta.sec)||'',e.meta&&e.meta.tds!=null?e.meta.tds/100:0,(e.total||0)/100,e.revBy?'Reversed':e.revOf?'Reversal':'Posted',e.narr||'',e.att||'']);
+const entries=[];d.entries.forEach(e=>e.lines.forEach(l=>entries.push([e.no,e.date,VT[e.type]||e.type,e.party||'',e.gstin||'',e.pos||'',e.inv||(e.meta&&e.meta.inv)||'',e.due||'',l.c,accMap[l.c]||l.c,l.dr/100,l.cr/100,e.narr||'',e.revBy?'Reversed':e.revOf?'Reversal':'Posted'])));
 const accounts=d.acc.map(a=>[a.code,a.name,TY[a.type],a.sys?'Yes':'No',a.on?'Active':'Inactive']);
 const gstr1=d.entries.filter(e=>e.type=='SALES'&&e.meta).map(e=>[e.no,e.date,e.party||'',e.gstin||'',e.pos||'',e.meta.tx/100,e.meta.c/100,e.meta.s/100,e.meta.i/100]);
 const tds=d.entries.filter(e=>e.meta&&e.meta.sec).map(e=>['Q'+(((+e.date.slice(5,7)+8)%12/3|0)+1),e.date,e.party||'',e.meta.sec,e.meta.tx/100,e.meta.tds/100]);
 const parties=(d.par||[]).map(p=>[p.name,p.gstin||'',p.kind=='C'?'Customer':'Vendor']);
-const summary=[['Business',d.set.name],['Home State',stName],['GSTIN',d.set.gstin||'—'],['PAN',d.set.pan||'—'],['Cash & Bank (INR)',(nd('1000')+nd('1010'))/100],['Income (INR)',inc/100],['Expenses (INR)',exp/100],['Net Profit (INR)',(inc-exp)/100],['Receivables (INR)',nd('1100')/100],['Payables (INR)',nc('2000')/100],['Output GST (INR)',out/100],['Input Tax Credit (INR)',inp/100],['Net GST Payable (INR)',(out-inp)/100],['Last Synced',new Date().toLocaleString('en-IN')]];
-return{secret:d.set.sheetSecret||'',business:d.set.name,summary,entries,accounts,gstr1,tds,parties}},
+const summary=[['Business',d.set.name],['Home State',stName],['GSTIN',d.set.gstin||'—'],['PAN',d.set.pan||'—'],['Vouchers Posted',vouchers.length],['Ledger Entry Lines',entries.length],['Cash & Bank (INR)',(nd('1000')+nd('1010'))/100],['Income (INR)',inc/100],['Expenses (INR)',exp/100],['Net Profit (INR)',(inc-exp)/100],['Receivables (INR)',nd('1100')/100],['Payables (INR)',nc('2000')/100],['Output GST (INR)',out/100],['Input Tax Credit (INR)',inp/100],['Net GST Payable (INR)',(out-inp)/100],['Last Synced',new Date().toLocaleString('en-IN')]];
+return{secret:d.set.sheetSecret||'',business:d.set.name,summary,vouchers,entries,accounts,gstr1,tds,parties}},
+async testSheet(urlOverride){need('write');const d=D(),url=(urlOverride!=null?urlOverride:(d.set.sheetUrl||'')).trim();
+if(!url||!/^https:\/\/script\.google\.com\/macros\/s\//i.test(url))throw Error('Enter a valid Google Apps Script Web App URL (https://script.google.com/macros/s/...)');
+ui.sheetTesting=true;render();
+let res,txt='',j={};
+try{
+  res=await fetch('/api/sheets/test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url})});
+  if(res.status===404)res=await fetch(url,{method:'GET',redirect:'follow'});
+  txt=await res.text();try{j=JSON.parse(txt)}catch{}
+}catch(err){ui.sheetTesting=false;const msg='Could not reach Google Sheets Web App. Check the URL and ensure access is set to Anyone.';d.set.sheetLastError=msg;save();throw Error(msg)}
+ui.sheetTesting=false;
+if(!res.ok||j.ok!==true){const msg=j.error||'Apps Script Web App did not return a valid JSON status (HTTP '+res.status+'). Update the script with doGet() & doPost() and deploy a new version.';d.set.sheetLastError=msg;if(j.code==='MISSING_DOGET'||j.code==='MISSING_DOPOST')ui.showGsCode=true;save();throw Error(msg)}
+d.set.sheetLastError='';save();notify((j.service||'Google Sheets Web App')+' connected and verified',1);return j},
 async syncSheet(silent=false){need('write');const d=D();if(!d.set.sheetUrl)throw Error('Paste your Google Apps Script Web App URL and click Save connection first');
-let res;try{res=await fetch(d.set.sheetUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(B.sheetPayload()),redirect:'follow'})}catch(err){if(!silent)throw Error('Could not reach Google Sheet. Check the URL and ensure deployment access is set to Anyone.');return}
-const txt=await res.text();let j={};try{j=JSON.parse(txt)}catch{}
-if(!res.ok||j.ok===false){if(!silent)throw Error(j.error||'Google Sheet rejected the sync (HTTP '+res.status+')');return}
-d.set.sheetLastSync=Date.now();save();if(!silent)notify('Synced '+d.entries.length+' entries & '+d.acc.length+' accounts to Google Sheets',1)},
+const payload=B.sheetPayload();ui.sheetSyncing=true;if(!silent)render();
+let res,txt='',j={};
+try{
+  res=await fetch('/api/sheets/sync',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:d.set.sheetUrl,payload})});
+  if(res.status===404)res=await fetch(d.set.sheetUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),redirect:'follow'});
+  txt=await res.text();try{j=JSON.parse(txt)}catch{}
+}catch(err){ui.sheetSyncing=false;const msg='Could not reach Google Sheet. Check the URL and ensure deployment access is set to Anyone.';d.set.sheetLastError=msg;save();if(!silent)throw Error(msg);render();return null}
+ui.sheetSyncing=false;
+if(!res.ok||j.ok===false||(j.ok===undefined&&/^\s*</.test(txt))){const msg=j.error||'Google Sheet rejected the sync (HTTP '+res.status+'). Ensure the latest Apps Script is deployed with access set to Anyone.';d.set.sheetLastError=msg;if(j.code==='MISSING_DOGET'||j.code==='MISSING_DOPOST')ui.showGsCode=true;save();if(!silent)throw Error(msg);render();return null}
+d.set.sheetLastSync=Date.now();d.set.sheetLastError='';d.set.sheetLastCounts={vouchers:payload.vouchers.length,entries:payload.entries.length,accounts:payload.accounts.length};audit('SHEET_SYNC','tenant',S().tid,null,d.set.sheetLastCounts);save();
+if(!silent)notify('Synced '+payload.vouchers.length+' vouchers, '+payload.entries.length+' entry lines & '+payload.accounts.length+' accounts to Google Sheets',1);
+else if(B.signedIn())render();
+return j},
 platformOverview(){need('platform');return{tenants:Object.keys(db.tenants).length,users:Object.keys(db.users).length,plans:(db.platform.plans||[]).length,templates:Object.keys(db.platform.templates||{}).length,settings:db.platform.settings,audit:[...(db.platform.audit||[])].reverse().slice(0,40)}},
 platformTenants(){need('platform');return Object.values(db.tenants).map(t=>{const s=(db.data[t.id]&&db.data[t.id].set)||{};const mc=db.members.filter(m=>m.t===t.id).length;return{id:t.id,name:t.name,state:s.state||'33',tpl:s.tpl||'General company',plan:(s.billing&&s.billing.plan)||'—',status:(s.billing&&s.billing.status)||'Active',members:mc}})},
 publicPlans:()=>db.platform.plans||[],
@@ -1567,7 +1589,8 @@ platformTemplates(){need('platform');return db.platform.templates||{}},
 platformSaveTemplate(name,spec){need('platform');if(!name)throw Error('Enter template name');db.platform.templates[name]=spec||'';audit('PLATFORM_TPL','template',name,null,{spec});save()},
 platformSettings(){need('platform');return db.platform.settings},
 platformSaveSettings(f){need('platform');const b={...db.platform.settings};Object.assign(db.platform.settings,f);audit('PLATFORM_SETTINGS','platform','settings',b,db.platform.settings);save()},
-clearRecords(){need('ownerOnly');const d=D();d.entries=[];d.drafts=[];d.par=[];d.bank=[];d.rules=[];d.rec=[];d.imports=[];d.g2b=[];d.audit=[];save()}});
+clearRecords(){need('ownerOnly');const d=D();d.entries=[];d.drafts=[];d.par=[];d.bank=[];d.rules=[];d.rec=[];d.imports=[];d.g2b=[];d.audit=[];save();queueSheetSync()}});
+let sheetTimer=null;const queueSheetSync=()=>{if(!B.signedIn())return;const d=D();if(!(d.set.sheetUrl&&d.set.sheetAuto))return;clearTimeout(sheetTimer);sheetTimer=setTimeout(()=>B.syncSheet(true).catch(()=>{}),150)};
 return B})();
 
 /* ================= FRONTEND ================= */
@@ -2289,6 +2312,18 @@ function pgCoa(){
   `;
 }
 
+const sheetActionHtml=w=>{
+  const s=B.set();
+  if(!w||!s.sheetUrl)return'';
+  return`<div class="row"><button type="button" class="o" ${ui.sheetSyncing?'disabled':''} onclick="act(()=>B.syncSheet(false))">${ui.sheetSyncing?'Syncing to Google Sheets...':'Sync to Google Sheets'}</button></div>`;
+};
+const sheetNoticeHtml=w=>{
+  const s=B.set();
+  if(!w||!s.sheetUrl)return'';
+  if(s.sheetLastError)return`<div class="msg" style="margin-bottom:16px"><span>Google Sheets sync note: ${esc(s.sheetLastError)}</span><button type="button" class="o s" onclick="ui.showGsCode=true;go('io')">Open sync setup</button></div>`;
+  return s.sheetLastSync?`<div class="m" style="font-size:12px;margin:-8px 0 14px">Google Sheets synced: <span class="mono">${new Date(s.sheetLastSync).toLocaleString('en-IN')}</span>${s.sheetAuto?' · Auto-sync on':''}</div>`:'';
+};
+
 function pgVou(){
   const d=B.d(),w=B.can('write'),st=d.set.state,rates=(d.set.gstRates||[0,5,18,40]).map(r=>[r,r+'%']),tdsMap=d.set.tdsCfg||TDS;
   const arg=ui.arg&&typeof ui.arg==='object'?ui.arg:{};
@@ -2300,7 +2335,9 @@ function pgVou(){
         <h1>Vouchers &amp; journals</h1>
         <div class="m">Each voucher posts a balanced entry. GST splits by place of supply: CGST + SGST inside ${esc((STATES.find(s=>s[0]==st)||[])[1]||st)}, IGST outside.</div>
       </div>
+      ${sheetActionHtml(w)}
     </div>
+    ${sheetNoticeHtml(w)}
     ${w?`<div class="card"><h3>${dr?'Edit draft voucher':'Record voucher'}</h3><div class="f">
       <label>Voucher type<select id="vt" onchange="vt()">${opts(Object.entries(VT),vtVal)}</select></label>
       <label>Date<input id="vd" type="date" value="${esc((dr&&dr.date)||today())}"></label>
@@ -2345,7 +2382,9 @@ function pgExp(){
         <h1>Expenses &amp; vendor bills</h1>
         <div class="m">Record direct cash/bank expenses or vendor bills with input GST credit split by place of supply.</div>
       </div>
+      ${sheetActionHtml(w)}
     </div>
+    ${sheetNoticeHtml(w)}
     ${w?`<div class="card"><h3>${dr?'Edit expense draft':'Record expense or vendor bill'}</h3><div class="f">
       <label>Date<input id="ed" type="date" value="${esc(dr?.date||today())}"></label>
       <label>Expense category<select id="ec">${accOpts(dr?.cat||'5900',a=>a.type==='E')}</select></label>
@@ -2390,7 +2429,9 @@ function pgHist(){
         <h1>Transaction history</h1>
         <div class="m">Chronological register of posted vouchers and reversals.</div>
       </div>
+      ${sheetActionHtml(w)}
     </div>
+    ${sheetNoticeHtml(w)}
     <div class="card">
       <div class="f">
         <label>Search (no., party, narration)<input value="${esc(ui.histQ||'')}" oninput="ui.histQ=this.value;render()"></label>
@@ -2500,7 +2541,11 @@ function pgGst(){
 const GS_SCRIPT=`const SECRET_KEY = ''; // Optional: set a passphrase matching your ABLE Heat Engineering app
 
 function doGet() {
-  return jsonOut({ ok: true, service: 'ABLE Heat Engineering — Google Sheets Connector' });
+  return jsonOut({
+    ok: true,
+    service: 'ABLE Heat Engineering — Google Sheets Connector',
+    sheets: ['Summary', 'Vouchers', 'Entries', 'Accounts', 'GSTR-1', 'TDS', 'Parties']
+  });
 }
 
 function doPost(e) {
@@ -2514,13 +2559,32 @@ function doPost(e) {
       return jsonOut({ ok: false, error: 'Invalid sync secret.' });
     }
     const ss = SpreadsheetApp.getActiveSpreadsheet();
+    if (!ss) {
+      return jsonOut({ ok: false, error: 'No active spreadsheet found. Open your Google Sheet and create this script via Extensions → Apps Script.' });
+    }
     writeSheet_(ss, 'Summary', ['Metric', 'Value'], data.summary || []);
-    writeSheet_(ss, 'Entries', ['Entry No', 'Date', 'Type', 'Party', 'GSTIN', 'Place of Supply', 'Invoice No', 'Due Date', 'Account Code', 'Account Name', 'Debit (INR)', 'Credit (INR)', 'Narration', 'Status'], data.entries || []);
+    writeSheet_(ss, 'Vouchers', [
+      'Voucher No', 'Date', 'Voucher Type', 'Party', 'GSTIN', 'Place of Supply',
+      'Invoice No', 'Due Date', 'HSN / SAC', 'IRN', 'e-Way Bill',
+      'Taxable (INR)', 'CGST (INR)', 'SGST (INR)', 'IGST (INR)',
+      'TDS Section', 'TDS (INR)', 'Total (INR)', 'Status', 'Narration', 'Reference / Attachment'
+    ], data.vouchers || []);
+    writeSheet_(ss, 'Entries', [
+      'Entry No', 'Date', 'Type', 'Party', 'GSTIN', 'Place of Supply',
+      'Invoice No', 'Due Date', 'Account Code', 'Account Name',
+      'Debit (INR)', 'Credit (INR)', 'Narration', 'Status'
+    ], data.entries || []);
     writeSheet_(ss, 'Accounts', ['Code', 'Name', 'Type', 'System', 'Status'], data.accounts || []);
     writeSheet_(ss, 'GSTR-1', ['Invoice', 'Date', 'Party', 'GSTIN', 'Place of Supply', 'Taxable (INR)', 'CGST (INR)', 'SGST (INR)', 'IGST (INR)'], data.gstr1 || []);
     writeSheet_(ss, 'TDS', ['Quarter', 'Date', 'Party', 'Section', 'Taxable (INR)', 'TDS (INR)'], data.tds || []);
     writeSheet_(ss, 'Parties', ['Name', 'GSTIN', 'Type'], data.parties || []);
-    return jsonOut({ ok: true, entries: (data.entries || []).length, syncedAt: new Date().toISOString() });
+    return jsonOut({
+      ok: true,
+      vouchers: (data.vouchers || []).length,
+      entries: (data.entries || []).length,
+      accounts: (data.accounts || []).length,
+      syncedAt: new Date().toISOString()
+    });
   } catch (err) {
     return jsonOut({ ok: false, error: String(err && err.message ? err.message : err) });
   } finally {
@@ -2532,7 +2596,8 @@ function writeSheet_(ss, name, headers, rows) {
   let sh = ss.getSheetByName(name);
   if (!sh) sh = ss.insertSheet(name);
   sh.clearContents();
-  const all = [headers].concat(rows);
+  const safeRows = Array.isArray(rows) ? rows : [];
+  const all = [headers].concat(safeRows);
   sh.getRange(1, 1, all.length, headers.length).setValues(all);
   sh.getRange(1, 1, 1, headers.length).setFontWeight('bold');
   sh.setFrozenRows(1);
@@ -2544,12 +2609,12 @@ function jsonOut(obj) {
 
 function copyGsScript(){
   if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(GS_SCRIPT).then(()=>notify('Apps Script code copied. In Google Sheets open Extensions → Apps Script, paste, and deploy as Web app.',1)).catch(()=>{ui.showGsCode=true;render()});
+    navigator.clipboard.writeText(GS_SCRIPT).then(()=>notify('Apps Script code copied. In Google Sheets open Extensions → Apps Script, paste, and deploy a new Web app version.',1)).catch(()=>{ui.showGsCode=true;render()});
   }else{ui.showGsCode=true;render()}
 }
 
 function pgIo(){
-  const p=ui.imp,s=B.set(),w=B.can('write');
+  const p=ui.imp,s=B.set(),w=B.can('write'),cnt=s.sheetLastCounts;
   return`
     <div class="top">
       <div>
@@ -2568,7 +2633,7 @@ function pgIo(){
     </div>
     <div class="card">
       <h3>Google Sheets live sync (Apps Script)</h3>
-      <p class="m" style="margin:0 0 14px">In your Google Sheet, open <strong>Extensions → Apps Script</strong>, paste the connector script, and deploy as a <strong>Web app</strong> (Execute as: Me, Who has access: Anyone). Paste the Web App URL below to push Summary, Entries, Accounts, GSTR-1, TDS, and Parties directly.</p>
+      <p class="m" style="margin:0 0 14px">In your Google Sheet, open <strong>Extensions → Apps Script</strong>, paste the connector script, and deploy as a <strong>Web app</strong> (Execute as: Me, Who has access: Anyone). Paste the Web App URL below to sync <strong>Vouchers, Entries, Summary, Accounts, GSTR-1, TDS, and Parties</strong> directly.</p>
       <div class="f" style="margin-bottom:14px">
         <label>Apps Script Web App URL<input id="gs-url" value="${esc(s.sheetUrl||'')}" placeholder="https://script.google.com/macros/s/.../exec"></label>
         <label>Sync secret (optional)<input id="gs-sec" type="password" value="${esc(s.sheetSecret||'')}" placeholder="Matches SECRET_KEY"></label>
@@ -2576,12 +2641,14 @@ function pgIo(){
       </div>
       <div class="row">
         <button type="button" class="o" ${w?'':'disabled'} onclick="act(()=>{B.saveSheet({url:v('gs-url'),secret:v('gs-sec'),auto:v('gs-auto')==='1'});notify('Google Sheet connection saved',1)})">Save connection</button>
-        <button type="button" ${w?'':'disabled'} onclick="act(()=>B.syncSheet(false))">Sync to Google Sheet now</button>
+        <button type="button" class="o" ${w&&!ui.sheetTesting?'':'disabled'} onclick="act(()=>B.testSheet(v('gs-url')))">${ui.sheetTesting?'Testing...':'Test connection'}</button>
+        <button type="button" ${w&&!ui.sheetSyncing?'':'disabled'} onclick="act(async()=>{B.saveSheet({url:v('gs-url'),secret:v('gs-sec'),auto:v('gs-auto')==='1'});await B.syncSheet(false)})">${ui.sheetSyncing?'Syncing...':'Sync to Google Sheet now'}</button>
         <button type="button" class="o" onclick="copyGsScript()">Copy Apps Script code</button>
         <button type="button" class="o" onclick="ui.showGsCode=!ui.showGsCode;render()">${ui.showGsCode?'Hide code':'View code'}</button>
       </div>
-      ${s.sheetLastSync?`<div class="m" style="font-size:12px;margin-top:8px">Last synced: <span class="mono">${new Date(s.sheetLastSync).toLocaleString('en-IN')}</span></div>`:''}
-      ${ui.showGsCode?`<pre class="mono" style="margin-top:14px;padding:14px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);overflow:auto;font-size:12px;line-height:1.5">${esc(GS_SCRIPT)}</pre>`:''}
+      ${s.sheetLastSync?`<div class="m" style="font-size:12px;margin-top:10px">Last synced: <span class="mono">${new Date(s.sheetLastSync).toLocaleString('en-IN')}</span>${cnt?` · ${cnt.vouchers} vouchers, ${cnt.entries} entry lines, ${cnt.accounts} accounts`:''}</div>`:''}
+      ${s.sheetLastError?`<div class="err" style="font-size:12px;margin-top:8px">${esc(s.sheetLastError)}</div>`:''}
+      ${ui.showGsCode?`<div class="m" style="font-size:12px;margin-top:14px;padding:12px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm)"><strong>How to update your Apps Script deployment (important):</strong><br>1. Open your Google Sheet → <strong>Extensions → Apps Script</strong>, replace everything in <code>Code.gs</code> with the script below, and press <strong>Save</strong>.<br>2. Saving alone does not update the live <code>/exec</code> URL — click <strong>Deploy → Manage deployments → Edit (pencil) → Version: New version → Deploy</strong>.<br>3. If you clicked <strong>Deploy → New deployment</strong> instead, paste that new Web App URL above and click <strong>Save connection</strong>, then <strong>Test connection</strong>.</div><pre class="mono" style="margin-top:10px;padding:14px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);overflow:auto;font-size:12px;line-height:1.5">${esc(GS_SCRIPT)}</pre>`:''}
     </div>
   `;
 }
