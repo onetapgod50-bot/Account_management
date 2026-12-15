@@ -1,0 +1,6 @@
+{
+  "name": "SaaS Admin and Workspace",
+  "description": "Multi-tenant B2B SaaS administration and workspace shell featuring a welcome landing page, tenant switcher, role-based permissions, staged feature rollouts, usage billing, webhooks, and audit logs with localStorage persistence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SaaS Admin and Workspace</title>
+  <meta name="description" content="Multi-tenant B2B SaaS administration and workspace shell featuring a welcome landing page, tenant switcher, role-based permissions, staged feature rollouts, usage billing, webhooks, and audit logs with localStorage persistence." />
+  <meta property="og:title" content="SaaS Admin and Workspace" />
+  <meta property="og:description" content="Multi-tenant B2B SaaS administration and workspace shell featuring a welcome landing page, tenant switcher, role-based permissions, staged feature rollouts, usage billing, webhooks, and audit logs with localStorage persistence." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/app.css" />
+</head>
+<body>
+  <div id="loam-landing-host" class="landing-host" hidden></div>
+
+  <div id="loam-shell" class="app-shell" hidden>
+    <div id="loam-sidebar-scrim" class="sidebar-scrim"></div>
+    <aside id="loam-sidebar-host" class="sidebar-host" aria-label="Workspace navigation"></aside>
+
+    <div class="shell-main-col">
+      <div id="loam-mobile-nav-host" class="mobile-nav-host"></div>
+      <div id="loam-impersonation-host"></div>
+      <main id="loam-main" class="app-main" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div id="loam-modal-root" class="modal-root" aria-hidden="true"></div>
+  <div id="loam-toast-host" class="toast-host"></div>
+
+  <script src="./js/store.js"></script>
+  <script src="./js/ai_audit.js"></script>
+  <script src="./js/ui.js"></script>
+  <script src="./js/views_landing.js"></script>
+  <script src="./js/views_overview.js"></script>
+  <script src="./js/views_analytics.js"></script>
+  <script src="./js/views_tenants.js"></script>
+  <script src="./js/views_rbac.js"></script>
+  <script src="./js/views_flags.js"></script>
+  <script src="./js/views_audit.js"></script>
+  <script src="./js/views_settings.js"></script>
+  <script src="./js/views_billing.js"></script>
+  <script src="./js/views_developers.js"></script>
+  <script src="./js/views_integrations.js"></script>
+  <script src="./js/views_alerts.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,2930 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ABLE Heat Engineering — Accounts &amp; GST Bookkeeping</title>
+  <meta name="description" content="GST-ready double-entry accounting, vouchers, bank and GSTR-2B reconciliation, TDS tracking, and financial reporting workspace for ABLE Heat Engineering." />
+  <meta property="og:title" content="ABLE Heat Engineering — Accounts &amp; GST Bookkeeping" />
+  <meta property="og:description" content="GST-ready double-entry accounting, vouchers, bank and GSTR-2B reconciliation, TDS tracking, and financial reporting workspace for ABLE Heat Engineering." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #08090c;
+      --surface: #0f1217;
+      --surface-muted: #161b23;
+      --surface-hover: #1e2430;
+      --border: #232a36;
+      --border-strong: #343e4f;
+      --ink: #f4f6f8;
+      --ink-2: #c5cdd9;
+      --muted: #8b95a6;
+      --accent: #f97316;
+      --accent-hover: #fb923c;
+      --accent-soft: rgba(249, 115, 22, 0.14);
+      --accent-ink: #090a0d;
+      --ok: #4ade80;
+      --ok-bg: rgba(22, 163, 74, 0.14);
+      --ok-border: rgba(74, 222, 128, 0.32);
+      --warn: #fbbf24;
+      --warn-bg: rgba(217, 119, 6, 0.14);
+      --warn-border: rgba(251, 191, 36, 0.32);
+      --err: #f87171;
+      --err-bg: rgba(220, 38, 38, 0.14);
+      --err-border: rgba(248, 113, 113, 0.34);
+      --radius: 10px;
+      --radius-sm: 7px;
+      --sidebar-w: 274px;
+      --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      color-scheme: dark;
+    }
+
+    html[data-theme="light"] {
+      --bg: #faf9f7;
+      --surface: #ffffff;
+      --surface-muted: #f3f1ed;
+      --surface-hover: #eae6df;
+      --border: #e2ddd5;
+      --border-strong: #cbc4b8;
+      --ink: #111318;
+      --ink-2: #374151;
+      --muted: #5c6470;
+      --accent: #ea580c;
+      --accent-hover: #c2410c;
+      --accent-soft: #fff0e6;
+      --accent-ink: #ffffff;
+      --ok: #15803d;
+      --ok-bg: #eef9f2;
+      --ok-border: #bfe3cb;
+      --warn: #b45309;
+      --warn-bg: #fef8ec;
+      --warn-border: #f3d7a4;
+      --err: #b91c1c;
+      --err-bg: #fef2f2;
+      --err-border: #f5c2c2;
+      color-scheme: light;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      letter-spacing: 0.01em;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html[data-theme="light"] body { letter-spacing: 0; }
+
+    a { color: inherit; text-decoration: none; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    [hidden] { display: none !important; }
+    .hide { display: none !important; }
+
+    @keyframes textRevealUp {
+      0% {
+        opacity: 0;
+        transform: translateY(18px);
+        filter: blur(5px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes heroSlideReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(22px) scale(0.985);
+        filter: blur(4px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes orangeSweep {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes pageEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes modalEnter {
+      0% {
+        opacity: 0;
+        transform: scale(0.97) translateY(6px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @keyframes toastSlide {
+      0% {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes navGroupReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ================= LANDING & AUTH HOST ================= */
+    .landing-host {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: #08090c;
+      color: #f4f6f8;
+      overflow-x: hidden;
+    }
+
+    .landing-bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: #08090c;
+    }
+
+    .landing-bg-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0.72;
+      filter: saturate(1.08) contrast(1.04);
+    }
+
+    .landing-bg-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(105deg, rgba(8, 9, 12, 0.90) 0%, rgba(8, 9, 12, 0.66) 52%, rgba(8, 9, 12, 0.86) 100%),
+        linear-gradient(180deg, rgba(8, 9, 12, 0.45) 0%, rgba(8, 9, 12, 0.25) 45%, rgba(8, 9, 12, 0.96) 100%);
+    }
+
+    .landing-content {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .landing-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 13, 18, 0.78);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
+    .landing-header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .landing-header .brand-wordmark {
+      color: #f8fafc;
+    }
+
+    .landing-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .landing-nav a {
+      font-size: 14px;
+      font-weight: 500;
+      color: #b7c0ce;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 150ms var(--ease);
+    }
+
+    .landing-nav a:hover,
+    .landing-nav a.on {
+      color: #f97316;
+      text-decoration: underline;
+      text-underline-offset: 6px;
+    }
+
+    .landing-subpage {
+      animation: pageEnter 260ms var(--ease) both;
+    }
+
+    .landing-subhead {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      animation: heroSlideReveal 560ms var(--ease) both;
+    }
+
+    .landing-subhead .hero-kicker {
+      animation: textRevealUp 500ms var(--ease) 40ms both;
+    }
+
+    .landing-subhead .hero-title {
+      animation: textRevealUp 620ms var(--ease) 100ms both;
+    }
+
+    .landing-subhead .hero-lead {
+      animation: textRevealUp 640ms var(--ease) 170ms both;
+    }
+
+    .landing-subgrid .feature-block:nth-child(1) { animation: textRevealUp 560ms var(--ease) 120ms both; }
+    .landing-subgrid .feature-block:nth-child(2) { animation: textRevealUp 560ms var(--ease) 190ms both; }
+    .landing-subgrid .feature-block:nth-child(3) { animation: textRevealUp 560ms var(--ease) 260ms both; }
+    .landing-subgrid .feature-block:nth-child(4) { animation: textRevealUp 560ms var(--ease) 330ms both; }
+
+    .landing-subhead .hero-title {
+      max-width: 24ch;
+      margin-bottom: 10px;
+      font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+    }
+
+    .landing-subhead .hero-lead {
+      margin-bottom: 0;
+    }
+
+    .landing-subgrid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 960px) {
+      .landing-subgrid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .landing-main {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 48px 24px 64px;
+      flex: 1;
+    }
+
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: stretch;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px 0;
+    }
+
+    .hero-kicker {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #fb923c;
+      margin-bottom: 14px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 3.8vw, 3.35rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin: 0 0 18px;
+      color: #f8fafc;
+      text-wrap: balance;
+      max-width: 17ch;
+    }
+
+    .hero-accent {
+      background: linear-gradient(100deg, #f97316 0%, #fdba74 45%, #ea580c 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: orangeSweep 6s ease infinite;
+    }
+
+    .hero-lead {
+      font-size: 16px;
+      line-height: 1.65;
+      color: #cfd6e2;
+      max-width: 54ch;
+      margin: 0 0 28px;
+    }
+
+    .hero-anim {
+      animation: heroSlideReveal 600ms var(--ease) both;
+    }
+
+    .hero-anim .hero-kicker {
+      animation: textRevealUp 520ms var(--ease) 40ms both;
+    }
+
+    .hero-anim .hero-title {
+      animation: textRevealUp 640ms var(--ease) 110ms both;
+    }
+
+    .hero-anim .hero-lead {
+      animation: textRevealUp 660ms var(--ease) 190ms both;
+    }
+
+    .hero-anim .hero-points {
+      animation: textRevealUp 680ms var(--ease) 250ms both;
+    }
+
+    .hero-anim .hero-point:nth-child(1) {
+      animation: textRevealUp 620ms var(--ease) 260ms both;
+    }
+
+    .hero-anim .hero-point:nth-child(2) {
+      animation: textRevealUp 620ms var(--ease) 340ms both;
+    }
+
+    .hero-anim .hero-point:nth-child(3) {
+      animation: textRevealUp 620ms var(--ease) 420ms both;
+    }
+
+    .hero-points {
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding-top: 22px;
+    }
+
+    .hero-point h4 {
+      font-family: var(--font-display);
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .hero-point p {
+      margin: 0;
+      font-size: 13px;
+      color: #a9b3c2;
+      line-height: 1.5;
+    }
+
+    .auth-panel {
+      background: rgba(15, 18, 23, 0.86);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      color: #f4f6f8;
+      animation: pageEnter 420ms var(--ease) both;
+    }
+
+    .auth-panel input,
+    .auth-panel select {
+      background: rgba(8, 10, 14, 0.9);
+      border-color: #2f3848;
+      color: #f4f6f8;
+    }
+
+    .auth-panel label {
+      color: #c9d2df;
+    }
+
+    .auth-panel .segmented {
+      background: rgba(8, 10, 14, 0.72);
+      border-color: #262e3c;
+    }
+
+    .auth-panel .segmented button.active {
+      background: #171d26;
+      color: #f97316;
+      border-color: #343f52;
+    }
+
+    .auth-panel-head {
+      margin-bottom: 18px;
+    }
+
+    .auth-panel-head h2 {
+      margin: 0 0 4px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .auth-panel-head p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 18px;
+    }
+
+    .segmented button {
+      background: transparent;
+      color: var(--muted);
+      border: 0;
+      border-radius: 5px;
+      padding: 8px 12px;
+      font-weight: 600;
+      font-size: 13px;
+      min-height: 36px;
+    }
+
+    .segmented button.active {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .landing-sections {
+      margin-top: 64px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .feature-block {
+      background: rgba(15, 18, 23, 0.80);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: border-color 180ms var(--ease), transform 180ms var(--ease);
+    }
+
+    .feature-block:hover {
+      border-color: rgba(249, 115, 22, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .feature-index {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #fb923c;
+      margin-bottom: 8px;
+    }
+
+    .feature-block h3 {
+      font-family: var(--font-display);
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #f8fafc;
+    }
+
+    .feature-block p {
+      margin: 0;
+      font-size: 14px;
+      color: #b7c0ce;
+      line-height: 1.6;
+    }
+
+    .landing-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.10);
+      background: rgba(10, 12, 16, 0.90);
+      padding: 18px 24px;
+    }
+
+    .landing-footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: #8b95a6;
+    }
+
+    /* ================= APP WORKSPACE SHELL ================= */
+    .app-shell {
+      display: grid;
+      grid-template-columns: var(--sidebar-w) 1fr;
+      min-height: 100vh;
+    }
+
+    .sidebar-host {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 14px 16px;
+      overflow-y: auto;
+      z-index: 40;
+    }
+
+    .sidebar-top {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .sidebar-brand {
+      padding: 4px 10px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .sidebar-brand-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sidebar-brand-biz {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      width: 100%;
+    }
+
+    .sidebar-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar-host .sidebar-group-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 9px 10px;
+      min-height: 38px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.005em;
+      text-align: left;
+      transform: none;
+      transition: background-color 150ms var(--ease), color 150ms var(--ease), border-color 150ms var(--ease);
+    }
+
+    .sidebar-host .sidebar-group-btn:hover:not(:disabled) {
+      background: var(--surface-muted);
+      color: var(--ink);
+      transform: none;
+    }
+
+    .sidebar-host .sidebar-group-btn.open {
+      color: var(--ink);
+    }
+
+    .sidebar-host .sidebar-group-btn.has-active {
+      background: var(--surface-muted);
+      border-color: var(--border);
+      color: var(--ink);
+    }
+
+    .sidebar-group-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .sidebar-group-head span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sidebar-group-ico {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      color: var(--muted);
+      transition: color 150ms var(--ease);
+    }
+
+    .sidebar-host .sidebar-group-btn.has-active .sidebar-group-ico,
+    .sidebar-host .sidebar-group-btn:hover .sidebar-group-ico {
+      color: var(--accent);
+    }
+
+    .sidebar-host .sidebar-group-btn svg {
+      pointer-events: none;
+    }
+
+    .sidebar-group-chev {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      color: var(--muted);
+      transition: transform 180ms var(--ease), color 150ms var(--ease);
+    }
+
+    .sidebar-host .sidebar-group-btn.open .sidebar-group-chev {
+      transform: rotate(90deg);
+      color: var(--ink-2);
+    }
+
+    .sidebar-group-items {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin: 4px 0 6px 17px;
+      padding: 2px 0 2px 10px;
+      border-left: 1px solid var(--border);
+      animation: navGroupReveal 180ms var(--ease) both;
+    }
+
+    .sidebar-host .nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+      width: 100%;
+      padding: 7px 10px;
+      min-height: 34px;
+      border: 0;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transform: none;
+      transition: background-color 150ms var(--ease), color 150ms var(--ease), transform 150ms var(--ease);
+    }
+
+    .sidebar-host .nav-link:hover:not(:disabled) {
+      background: var(--surface-muted);
+      color: var(--ink);
+      transform: translateX(2px);
+    }
+
+    .sidebar-host .nav-link.on,
+    .sidebar-host .nav-link.on:hover:not(:disabled) {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      box-shadow: inset 2px 0 0 var(--accent);
+      transform: none;
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border);
+      padding: 14px 10px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sidebar-user {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      line-height: 1.4;
+    }
+
+    .sidebar-user strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .sidebar-user-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .sidebar-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .sidebar-actions button {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .shell-main-col {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .mobile-nav-host {
+      display: none;
+    }
+
+    .sidebar-scrim {
+      display: none;
+    }
+
+    .app-main {
+      padding: 28px 32px 40px;
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .view-enter {
+      animation: pageEnter 240ms var(--ease) both;
+    }
+
+    .workspace-footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* ================= TYPOGRAPHY & PAGE HEADERS ================= */
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin: 0 0 4px;
+      color: var(--ink);
+      text-wrap: balance;
+      animation: textRevealUp 360ms var(--ease) both;
+    }
+
+    .top .m {
+      animation: textRevealUp 420ms var(--ease) 60ms both;
+    }
+
+    h3 {
+      font-family: var(--font-display);
+      margin: 0 0 12px;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .m {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* ================= CARDS & GRIDS (SINGLE ELEVATION) ================= */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin: 16px 0 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+      margin: 0 0 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .grid .card,
+    .grid-2 .card {
+      margin-bottom: 0;
+    }
+
+    .card .t {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .big {
+      font-family: var(--font-mono);
+      font-size: 21px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .click {
+      cursor: pointer;
+      transition: border-color 160ms var(--ease), transform 160ms var(--ease);
+    }
+
+    .click:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* ================= CONTROLS, BUTTONS & FORMS ================= */
+    button, .btn {
+      font-family: var(--font-sans);
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 9px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      min-height: 40px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 150ms var(--ease);
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    button.o {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+    }
+
+    button.o:hover:not(:disabled) {
+      background: var(--surface-muted);
+      border-color: var(--ink-2);
+    }
+
+    button.s {
+      padding: 6px 11px;
+      font-size: 12.5px;
+      min-height: 32px;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    input, select, textarea {
+      font-family: var(--font-sans);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      color: var(--ink);
+      width: 100%;
+      font-size: 13.5px;
+      min-height: 40px;
+      transition: border-color 150ms var(--ease);
+    }
+
+    input:hover, select:hover, textarea:hover {
+      border-color: var(--muted);
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .f {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      align-items: end;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin: 10px 0;
+    }
+
+    .rule-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .rule-item {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-2);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 5px 10px;
+    }
+
+    .list-item {
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: baseline;
+    }
+
+    .list-item:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    /* ================= TABLES ================= */
+    .tbl-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin: 0 0 12px;
+      flex-wrap: wrap;
+    }
+
+    .wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: var(--surface);
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    th {
+      background: var(--surface-muted);
+      color: var(--ink-2);
+      font-weight: 600;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    tbody tr:hover td {
+      background: var(--surface-muted);
+    }
+
+    .n {
+      text-align: right !important;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ================= SEMANTIC TEXT & MESSAGES ================= */
+    .err { color: var(--err); font-weight: 600; }
+    .ok { color: var(--ok); font-weight: 600; }
+    .warn { color: var(--warn); font-weight: 600; }
+
+    .msg {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--err-border);
+      background: var(--err-bg);
+      color: var(--err);
+      margin: 0 0 16px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    .msg.ok {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    /* ================= MODAL ROOT & TOAST HOST ================= */
+    .modal-root {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .dlg {
+      width: min(440px, 100%);
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 22px;
+      animation: modalEnter 170ms var(--ease) both;
+    }
+
+    .toast-host {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 55;
+      max-width: min(420px, calc(100vw - 32px));
+    }
+
+    .toast-host .msg {
+      margin: 0;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      animation: toastSlide 180ms var(--ease) both;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 960px) {
+      .hero-split {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .hero-points {
+        grid-template-columns: 1fr;
+      }
+
+      .landing-sections {
+        grid-template-columns: 1fr;
+      }
+
+      .landing-header-inner {
+        flex-wrap: wrap;
+        gap: 10px 14px;
+        padding: 10px 16px;
+      }
+
+      .landing-header .brand-wordmark {
+        font-size: 16px;
+        order: 1;
+      }
+
+      .landing-header-inner > button {
+        order: 2;
+        padding: 7px 12px;
+        min-height: 34px;
+        font-size: 12.5px;
+      }
+
+      .landing-nav {
+        order: 3;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-top: 8px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .landing-nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .landing-nav a {
+        font-size: 13px;
+      }
+
+      .landing-main {
+        padding: 28px 16px 48px;
+      }
+
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar-host {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: min(280px, 84vw);
+        transform: translateX(-100%);
+        transition: transform 180ms var(--ease);
+      }
+
+      .sidebar-host.open {
+        transform: translateX(0);
+      }
+
+      .sidebar-scrim {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.48);
+        z-index: 35;
+      }
+
+      .sidebar-scrim.open {
+        display: block;
+      }
+
+      .mobile-nav-host {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 16px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        z-index: 30;
+      }
+
+      .app-main {
+        padding: 20px 16px 32px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    @media print {
+      .landing-bg-layer,
+      .sidebar-host,
+      .mobile-nav-host,
+      .sidebar-scrim,
+      .landing-header,
+      .landing-footer,
+      .tbl-toolbar,
+      button,
+      .row,
+      input,
+      select,
+      textarea,
+      label,
+      .top label,
+      .msg,
+      .modal-root,
+      .toast-host,
+      .workspace-footer {
+        display: none !important;
+      }
+
+      .app-shell { display: block; }
+      body, .card, table, th, td {
+        background: #fff !important;
+        color: #000 !important;
+        border-color: #cbd5e1 !important;
+      }
+      .app-main { padding: 0; max-width: 100%; }
+      .card { border: 0; padding: 0 0 12px; }
+    }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+  <div id="landing-host" class="landing-host" hidden>
+    <div class="landing-bg-layer" aria-hidden="true">
+      <video id="landing-bg-video" class="landing-bg-video" autoplay muted loop playsinline preload="auto">
+        <source src="/assets/aistudio/gemini_generated_video_7673052b_c872a895.mp4" type="video/mp4" />
+      </video>
+      <div class="landing-bg-scrim"></div>
+    </div>
+    <div id="landing-content" class="landing-content"></div>
+  </div>
+
+  <div id="shell" class="app-shell" hidden>
+    <div id="sidebar-scrim" class="sidebar-scrim" onclick="toggleNav(false)"></div>
+    <aside id="sidebar-host" class="sidebar-host" aria-label="Workspace navigation"></aside>
+
+    <div class="shell-main-col">
+      <div id="mobile-nav-host" class="mobile-nav-host"></div>
+      <main id="main" class="app-main" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div id="modal-root" class="modal-root" aria-hidden="true" hidden></div>
+  <div id="toast-host" class="toast-host" hidden></div>
+
+  <script>
+'use strict';
+/* ================= BACKEND LAYER (API-style service; tenant-scoped; data in this browser) ================= */
+const BASE='1000 Cash in Hand|A|0;1010 Bank Account|A|0;1100 Trade Receivables|A|1;1200 Input CGST|A|1;1201 Input SGST|A|1;1202 Input IGST|A|1;1210 TDS Receivable|A|1;1500 Fixed Assets|A|0;1510 Accumulated Depreciation|A|0;2000 Trade Payables|L|1;2100 Output CGST|L|1;2101 Output SGST|L|1;2102 Output IGST|L|1;2110 GST Payable|L|1;2120 TDS Payable|L|1;2130 Professional Tax Payable|L|0;2200 Loans|L|0;3000 Share Capital|Q|0;3100 Reserves and Surplus|Q|0;3200 Retained Earnings|Q|1;4000 Sales|I|0;4100 Other Income|I|0;5000 Purchases|E|0;5100 Salaries|E|0;5200 Rent|E|0;5300 Professional Fees|E|0;5400 Depreciation|E|0;5900 Other Expenses|E|0';
+const TPL={'General company':'','Trading and wholesale':'Sales Returns|E;Opening Stock|A;Closing Stock|A;Freight Inward|E;Discount Allowed|E;Discount Received|I','Retail':'Stock in Trade|A;POS Cash Clearing|A;Card and UPI Clearing|A;Payment Gateway Fees|E;Shrinkage|E;Store Rent|E','Manufacturing':'Raw Materials|A;Work in Progress|A;Finished Goods|A;Direct Labour|E;Factory Overheads|E;Power and Fuel|E;Job Work Charges|E;Scrap Sales|I','Textiles and garments':'Yarn|A;Fabric|A;Dyeing and Processing Job Work|E;Piece-rate Wages|E;Duty Drawback and Export Incentives|I','Construction and contracting':'Contract Revenue|I;Contract Work in Progress|A;Retention Money|A;Mobilisation Advances|L;Subcontractor Costs|E;Site Expenses|E;Bank Guarantees|A','Real estate and developers':'Land and Development Cost|A;Project Work in Progress|A;Customer Advances|L;Project Bank Account|A;Approvals and Statutory Charges|E','Services and consulting':'Professional Fees Income|I;Subcontractors|E;Travel|E;Software Subscriptions|E;Unbilled Revenue|A','IT and software':'Subscription Revenue|I;Project Revenue|I;Deferred Revenue|L;Cloud Hosting|E;Capitalised Software Development|A;Research and Development|E','Restaurants and hospitality':'Food and Beverage Sales|I;Raw Materials Consumed|E;Aggregator Commissions|E;Service Charge|I;Gas|E;Kitchen Staff|E','Healthcare':'Patient Fees|I;Pharmacy Sales|I;Consumables|E;Doctors Fees Payable|L;Medical Equipment|A;Insurance and TPA Receivables|A','Education and training':'Tuition Fees|I;Fees Received in Advance|L;Scholarships|E;Teachers Salaries|E;Hostel and Transport Income|I','Transport and logistics':'Freight Income|I;Fuel|E;Vehicle Repairs|E;Driver Wages|E;Tolls|E;Vehicle Insurance|E','Agriculture and agri-processing':'Produce Purchases|E;Advances to Farmers|A;Inventory|A;Subsidies Receivable|A;Market Fees|E;Processing Costs|E','Automobile dealership and workshop':'Vehicle Stock|A;Spares|A;Service Income|I;Manufacturer Incentives|I;Floor-plan Finance|L','Jewellery':'Gold and Silver Stock|A;Making Charges|I;Old Gold Exchange|E;Hallmarking|E;Gold Loans|L','E-commerce sellers':'Marketplace Sales|I;Marketplace Commissions and Fees|E;TCS Credit Receivable|A;Sales Returns|E;Payment Gateway Fees|E','Non-profit and trusts':'Corpus Fund|Q;Grants|I;Donations|I;Restricted Funds|Q'};
+const STATES='33 Tamil Nadu,07 Delhi,09 Uttar Pradesh,19 West Bengal,24 Gujarat,27 Maharashtra,29 Karnataka,32 Kerala,36 Telangana,37 Andhra Pradesh'.split(',').map(s=>[s.slice(0,2),s.slice(3)]);
+const VT={SALES:'Sales',PURCHASE:'Purchase',RECEIPT:'Receipt',PAYMENT:'Payment',CONTRA:'Contra',JOURNAL:'Journal',CREDIT_NOTE:'Credit note',DEBIT_NOTE:'Debit note'};
+const TDS={"194C":["Contractors",1,3e6,1e7],"194J":["Professional fees",10,3e6,3e6],"194I":["Rent",10,24e6,24e6],"194H":["Commission",5,15e5,15e5]};
+const TY={A:'Asset',L:'Liability',Q:'Equity',I:'Income',E:'Expense'};
+const ROLE_LABELS={OWNER:'Owner',ADMIN:'Business Admin',BOOKKEEPER:'Bookkeeper',ACCOUNTANT:'Accountant / CA',VIEWER:'Viewer',PLATFORM_ADMIN:'Platform Admin'};
+const GSTIN=/^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/,PAN=/^[A-Z]{5}\d{4}[A-Z]$/;
+const NEED={
+  write:['OWNER','ADMIN','BOOKKEEPER','ACCOUNTANT'],
+  users:['OWNER','ADMIN'],
+  lock:['OWNER','ADMIN','ACCOUNTANT'],
+  ownerOnly:['OWNER'],
+  books:['OWNER','ADMIN','ACCOUNTANT'],
+  reports:['OWNER','ADMIN','ACCOUNTANT','VIEWER'],
+  audit:['OWNER','ADMIN'],
+  platform:['PLATFORM_ADMIN']
+};
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+
+const B=(()=>{
+const DEFAULT_SHEET_URL='https://script.google.com/macros/s/AKfycbyFIKiCbgh89sDPXyIhFICDVRxYwVrA32rjEWSVrX_dyNCuTojF13a-xG240qTaFeJo/exec';
+const K='ledgernest_db_v1',readLS=()=>{try{return JSON.parse(localStorage.getItem(K)||'null')}catch{return null}};let db=readLS()||{tenants:{},users:{},members:[],data:{},session:null};
+db.platform??={admins:{},plans:[],templates:{...TPL},settings:{region:'AWS Mumbai (ap-south-1)',currency:'INR',fyStartMonth:4,allowSignup:true,retention:'Confirm statutory retention rules (8+ years) with a Chartered Accountant.'},audit:[]};
+db.platform.templates??={...TPL};
+db.platform.plans??=[];
+db.platform.settings??={region:'AWS Mumbai (ap-south-1)',currency:'INR',fyStartMonth:4,allowSignup:true,retention:'Confirm statutory retention rules (8+ years) with a Chartered Accountant.'};
+db.platform.audit??=[];
+Object.values(db.data||{}).forEach(t=>{
+  if(!t)return;
+  t.drafts??=[];t.privateTpls??=[];
+  if(t.set){
+    if(t.set.sheetUrl===undefined){t.set.sheetUrl=DEFAULT_SHEET_URL;if(t.set.sheetAuto===undefined)t.set.sheetAuto=true}
+    t.set.gstins??=[];t.set.tan??='';t.set.basis??='Accrual';
+    t.set.gstRates??=[0,5,18,40];
+    t.set.tdsCfg??=JSON.parse(JSON.stringify(TDS));
+    t.set.billing??={plan:'',cycle:'Monthly',status:'Active',provider:''};
+    t.set.alerts??={cashMin:0,overdueDays:30,weeklySummary:false};
+  }
+});
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(db))}catch{}},uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
+const hs=s=>{let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
+const hash=async(p,s)=>crypto.subtle?[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s+p)))].map(b=>b.toString(16).padStart(2,'0')).join(''):hs(s+p);
+const S=()=>{if(!db.session)throw Error('Not signed in');return db.session};
+const isPlatform=()=>!!(db.session&&db.session.platform);
+const D=()=>{if(isPlatform())throw Error('Platform Admin cannot access tenant financial books');return db.data[S().tid]};
+const role=()=>{if(!db.session)return null;if(isPlatform())return'PLATFORM_ADMIN';const m=db.members.find(m=>m.u===S().uid&&m.t===S().tid);return m?m.r:null};
+const can=p=>!!db.session&&(NEED[p]||[]).includes(role());
+const need=p=>{if(!can(p))throw Error('Your role ('+(ROLE_LABELS[role()]||role())+') cannot perform this action')};
+const audit=(a,e,id,before,after)=>{
+  if(isPlatform()){db.platform.audit.push({at:Date.now(),by:db.platform.admins[S().uid].name,a,e,id,before,after});return}
+  D().audit.push({at:Date.now(),by:db.users[S().uid].name,a,e,id,before,after});
+};
+const tplSpec=t=>(db.platform.templates&&db.platform.templates[t]!==undefined?db.platform.templates[t]:TPL[t])||'';
+const mk=t=>{const o=[],c={A:1600,L:2300,Q:3300,I:4200,E:6000};BASE.split(';').forEach(s=>{const[x,ty,sy]=s.split('|'),i=x.indexOf(' ');o.push({code:x.slice(0,i),name:x.slice(i+1),type:ty,sys:sy==='1',on:true})});tplSpec(t).split(';').filter(Boolean).forEach(s=>{const[n,ty]=s.split('|');if(n&&TY[ty])o.push({code:String(c[ty]++),name:n,type:ty,sys:false,on:true})});return o};
+const acct=c=>D().acc.find(a=>a.code==c),fy=d=>{const y=+d.slice(0,4),s=+d.slice(5,7)>=4?y:y-1;return s+'-'+String(s+1).slice(2)};
+const isoD=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)?s:/^\d{2}-\d{2}-\d{4}$/.test(s)?s.split('-').reverse().join('-'):null;
+const parseCSV=t=>t.trim().split(/\r?\n/).map(l=>{const r=[];let c='',q=0;for(const ch of l){if(ch=='"')q=!q;else if(ch==','&&!q){r.push(c);c=''}else c+=ch}r.push(c);return r.map(x=>x.trim())});
+const P=x=>{const n=Number(String(x).replace(/,/g,''));if(!isFinite(n)||n<=0)throw Error('Enter a valid amount greater than zero');return Math.round(n*100)};
+const B={
+tpls:()=>Object.keys(db.platform.templates||TPL),tplAccounts:t=>mk(t),
+hasPlatformAdmin:()=>Object.keys(db.platform.admins||{}).length>0,
+async platformSignup(f){
+  if(B.hasPlatformAdmin()&&!isPlatform())throw Error('A Platform Admin account already exists. Sign in from the Platform Admin tab.');
+  if(!f.email||(f.pw||'').length<8)throw Error('Enter an email and a password of at least 8 characters');
+  const em=f.email.toLowerCase();
+  if(Object.values(db.platform.admins).some(x=>x.email===em))throw Error('This Platform Admin email is already registered');
+  const id=uid(),salt=uid();
+  db.platform.admins[id]={id,name:f.name||'Platform Admin',email:em,salt,h:await hash(f.pw,salt)};
+  db.session={uid:id,platform:true};
+  audit('PLATFORM_SIGNUP','platform_admin',id,null,{email:em});
+  save();
+  return{role:'PLATFORM_ADMIN'};
+},
+async signup(f){if(!db.platform.settings.allowSignup)throw Error('New tenant signups are currently paused by Platform Admin');if(!f.biz||!f.email||(f.pw||'').length<8)throw Error('Enter the business name, email and a password of at least 8 characters');const em=f.email.toLowerCase();if(Object.values(db.users).some(u=>u.email===em)||Object.values(db.platform.admins).some(u=>u.email===em))throw Error('This email is already registered');
+const t=uid(),u=uid(),salt=uid();db.tenants[t]={id:t,name:f.biz,createdAt:Date.now()};db.users[u]={id:u,name:f.name||'Owner',email:em,salt,h:await hash(f.pw,salt)};db.members.push({t,u,r:'OWNER'});
+db.data[t]={acc:mk(f.tpl),entries:[],drafts:[],privateTpls:[],audit:[],imports:[],set:{name:f.biz,state:'33',gstin:'',pan:'',tan:'',gstins:[],basis:'Accrual',lock:'',tpl:f.tpl,gstRates:[0,5,18,40],tdsCfg:JSON.parse(JSON.stringify(TDS)),billing:{plan:'',cycle:'Monthly',status:'Active',provider:''},alerts:{cashMin:0,overdueDays:30,weeklySummary:false},sheetUrl:DEFAULT_SHEET_URL,sheetAuto:true}};db.session={uid:u,tid:t};audit('SIGNUP','tenant',t,null,{template:f.tpl});save();return{role:'OWNER'}},
+async login(email,pw,code){
+  const em=(email||'').toLowerCase();
+  const u=Object.values(db.users).find(x=>x.email===em);
+  if(u){
+    if(u.h!==await hash(pw||'',u.salt))throw Error('Email or password is incorrect');
+    if(u.mfa&&!await okTotp(u.mfa,code||''))throw Error('Enter the 6-digit code from your authenticator app');
+    const m=db.members.find(x=>x.u===u.id);
+    if(!m)throw Error('No tenant membership found for this user');
+    db.session={uid:u.id,tid:m.t};save();return{role:m.r};
+  }
+  const pa=Object.values(db.platform.admins||{}).find(x=>x.email===em);
+  if(pa&&pa.h===await hash(pw||'',pa.salt)){
+    if(pa.mfa&&!await okTotp(pa.mfa,code||''))throw Error('Enter the 6-digit code from your authenticator app');
+    db.session={uid:pa.id,platform:true};save();return{role:'PLATFORM_ADMIN'};
+  }
+  throw Error('Email or password is incorrect');
+},
+logout(){db.session=null;save()},signedIn:()=>!!db.session,hasUsers:()=>Object.keys(db.users).length>0,
+role:()=>role(),can,
+me:()=>{
+  if(isPlatform()){const pa=db.platform.admins[S().uid];return{name:pa.name,role:'PLATFORM_ADMIN',biz:'Platform Console'}}
+  return{name:db.users[S().uid].name,role:role(),biz:db.tenants[S().tid].name};
+},
+d:()=>D(),set:()=>D().set,
+users:()=>{need('users');return db.members.filter(m=>m.t===S().tid).map(m=>({...db.users[m.u],r:m.r}))},
+auditLog:()=>{need('audit');return D().audit},
+async invite(f){need('users');if(!f.email||(f.pw||'').length<8)throw Error('Enter an email and a temporary password of at least 8 characters');if(!['ADMIN','BOOKKEEPER','ACCOUNTANT','VIEWER'].includes(f.role))throw Error('Select a valid tenant role');const em=f.email.toLowerCase();if(Object.values(db.users).some(u=>u.email===em)||Object.values(db.platform.admins).some(u=>u.email===em))throw Error('This email is already registered');const u=uid(),salt=uid();db.users[u]={id:u,name:f.name||em,email:em,salt,h:await hash(f.pw,salt)};db.members.push({t:S().tid,u,r:f.role});audit('INVITE','user',u,null,{email:em,role:f.role});save()},
+setUserRole(userId,newRole){need('users');const m=db.members.find(x=>x.t===S().tid&&x.u===userId);if(!m)throw Error('User not found in this business');if(m.r==='OWNER'||newRole==='OWNER')throw Error('Owner role cannot be reassigned here');if(!['ADMIN','BOOKKEEPER','ACCOUNTANT','VIEWER'].includes(newRole))throw Error('Invalid role');const old=m.r;m.r=newRole;audit('ROLE_CHANGE','user',userId,old,newRole);save()},
+saveSettings(f){need('users');const s=D().set;if(f.gstin&&!GSTIN.test(f.gstin))throw Error('GSTIN format is invalid');if(f.pan&&!PAN.test(f.pan))throw Error('PAN format is invalid');if(f.gstin&&f.state&&f.gstin.slice(0,2)!==f.state)throw Error('GSTIN state code does not match the selected state');if(f.tan&&!/^[A-Z]{4}\d{5}[A-Z]$/.test(f.tan))throw Error('TAN format is invalid (e.g. CHEA12345B)');if(f.gstins){f.gstins.forEach(g=>{if(g&&!GSTIN.test(g))throw Error('Additional GSTIN '+g+' format is invalid')})}const b={...s};Object.assign(s,f);if(f.name)db.tenants[S().tid].name=f.name;audit('SETTINGS','tenant',S().tid,b,{...s});save()},
+saveBilling(f){need('ownerOnly');const s=D().set,b={...s.billing};s.billing={...s.billing,...f,updatedAt:Date.now()};audit('BILLING','tenant',S().tid,b,s.billing);save()},
+saveAlerts(f){need('ownerOnly');const s=D().set,b={...s.alerts};s.alerts={cashMin:Number(f.cashMin||0),overdueDays:Math.max(1,Number(f.overdueDays||30)),weeklySummary:!!f.weeklySummary};audit('ALERTS_CFG','tenant',S().tid,b,s.alerts);save()},
+saveTaxRules(f){need('lock');const s=D().set,b={gstRates:s.gstRates,tdsCfg:s.tdsCfg};if(f.gstRates)s.gstRates=f.gstRates;if(f.tdsCfg)s.tdsCfg=f.tdsCfg;audit('TAX_RULES','tenant',S().tid,b,{gstRates:s.gstRates,tdsCfg:s.tdsCfg});save()},
+savePrivateTpl(name,spec){need('books');if(!name)throw Error('Enter a template name');const d=D();d.privateTpls??=[];const idx=d.privateTpls.findIndex(x=>x.name.toLowerCase()===name.toLowerCase());const item={name,spec:spec||d.acc.filter(a=>!a.sys).map(a=>a.name+'|'+a.type).join(';'),savedAt:Date.now()};if(idx>=0)d.privateTpls[idx]=item;else d.privateTpls.push(item);audit('PRIVATE_TPL','coa',name,null,{count:item.spec.split(';').filter(Boolean).length});save()},
+lock(d){need('lock');const s=D().set,b=s.lock;s.lock=d;audit('LOCK','period',d,b,d);save()},
+addAcct(f){need('write');if(!f.code||!f.name||!TY[f.type])throw Error('Enter a code, name and type');if(acct(f.code))throw Error('Account code already exists');D().acc.push({code:f.code,name:f.name,type:f.type,sys:false,on:true});audit('ADD','account',f.code,null,f);save()},
+renameAcct(c,n){need('write');const a=acct(c);if(a.sys)throw Error('System accounts are locked');const b=a.name;a.name=n;audit('RENAME','account',c,b,n);save()},
+toggleAcct(c){need('write');const a=acct(c);if(a.sys)throw Error('System accounts are locked');a.on=!a.on;audit('ACTIVE','account',c,!a.on,a.on);save()},
+post(e){need('write');const d=D();if(!e.date||isNaN(Date.parse(e.date)))throw Error('Enter a valid date');if(d.set.lock&&e.date<=d.set.lock)throw Error('This date falls in a locked period (up to '+d.set.lock+')');
+if(!e.lines||e.lines.length<2)throw Error('A journal entry needs at least two lines');let dr=0,cr=0;e.lines.forEach(l=>{if(!Number.isInteger(l.dr)||!Number.isInteger(l.cr)||l.dr<0||l.cr<0||(l.dr&&l.cr))throw Error('Each line must carry a whole-paise debit or credit');const a=acct(l.c);if(!a||!a.on)throw Error('Unknown or inactive account '+l.c);dr+=l.dr;cr+=l.cr});
+if(dr!==cr||!dr)throw Error('Entry is unbalanced: debits '+dr/100+' and credits '+cr/100+' must match');
+const n={id:uid(),no:'JE-'+String(d.entries.length+1).padStart(4,'0'),status:'POSTED',by:db.session.uid,at:Date.now(),total:dr,...e};d.entries.push(n);audit('POST','entry',n.id,null,{no:n.no,type:n.type,total:dr});save();if(d.set.sheetUrl&&d.set.sheetAuto){setTimeout(()=>B.syncSheet(true).catch(()=>{}),60)}return n},
+voucher(v){need('write');const d=D(),t=v.type,line=(c,dr,cr)=>({c,dr,cr});let L=[],meta={};
+if(v.inv&&d.entries.some(e=>!e.revBy&&!e.revOf&&e.type===t&&e.party===(v.party||'')&&e.inv===v.inv))throw Error('Duplicate invoice/reference number "'+v.inv+'" for this party');
+const tdsMap=d.set.tdsCfg||TDS;
+if(['SALES','PURCHASE','CREDIT_NOTE','DEBIT_NOTE'].includes(t)){const tx=P(v.amt),tax=Math.round(tx*v.rate/100),tot=tx+tax;if(v.gstin&&!GSTIN.test(v.gstin))throw Error('Party GSTIN format is invalid');if(v.gstin&&v.gstin.slice(0,2)!==v.pos)throw Error('Party GSTIN state does not match place of supply');
+const intra=v.pos===d.set.state,c=intra?Math.floor(tax/2):0,s=intra?tax-c:0,i=intra?0:tax;meta={tx,c,s,i,rate:v.rate,hsn:v.hsn||'',irn:v.irn||'',eway:v.eway||''};const out=t=='SALES'||t=='CREDIT_NOTE',cc=out?['2100','2101','2102']:['1200','1201','1202'];
+const tl=[[cc[0],c],[cc[1],s],[cc[2],i]].filter(x=>x[1]);let td=0;meta.inv=v.inv||'';if(t=='PURCHASE'&&v.tds&&tdsMap[v.tds]){const sc=tdsMap[v.tds],pr=d.entries.filter(e=>e.party==v.party&&e.meta&&e.meta.sec==v.tds&&fy(e.date)==fy(v.date)).reduce((a,e)=>a+e.meta.tx,0);if(tx>=sc[2]||pr+tx>=sc[3]){td=Math.round(tx*sc[1]/100);meta.tds=td;meta.sec=v.tds}}
+if(t=='SALES')L=[line('1100',tot,0),line('4000',0,tx),...tl.map(x=>line(x[0],0,x[1]))];
+if(t=='CREDIT_NOTE')L=[line('4000',tx,0),...tl.map(x=>line(x[0],x[1],0)),line('1100',0,tot)];
+if(t=='PURCHASE')L=[line('5000',tx,0),...tl.map(x=>line(x[0],x[1],0)),line('2000',0,tot-td),...(td?[line('2120',0,td)]:[])];
+if(t=='DEBIT_NOTE')L=[line('2000',tot,0),line('5000',0,tx),...tl.map(x=>line(x[0],0,x[1]))]}
+else if(t=='RECEIPT')L=[line(v.acct,P(v.amt),0),line('1100',0,P(v.amt))];else if(t=='PAYMENT')L=[line('2000',P(v.amt),0),line(v.acct,0,P(v.amt))];
+else{if(v.dr===v.cr)throw Error('Choose two different accounts');L=[line(v.dr,P(v.amt),0),line(v.cr,0,P(v.amt))]}
+const k={SALES:'R+',CREDIT_NOTE:'R-',RECEIPT:'R-',PURCHASE:'P+',DEBIT_NOTE:'P-',PAYMENT:'P-'}[t];if(v.party&&k&&!(d.par||[]).some(x=>x.name==v.party))(d.par??=[]).push({name:v.party,gstin:v.gstin||'',kind:k[0]=='R'?'C':'V'});const ka=L.filter(l=>l.c=='1100'||l.c=='2000').reduce((a,l)=>a+l.dr+l.cr,0);return B.post({date:v.date,type:t,party:v.party,gstin:v.gstin,pos:v.pos,narr:v.narr,lines:L,meta,k,ka,due:v.due||'',inv:v.inv||'',autoRev:v.rev||'',att:v.att||''})},
+expense(f){need('write');const d=D(),tx=P(f.amt),rate=Number(f.rate||0),tax=Math.round(tx*rate/100),tot=tx+tax;const ac=acct(f.cat);if(!ac||ac.type!=='E'||!ac.on)throw Error('Select a valid active expense account');
+if(f.gstin&&!GSTIN.test(f.gstin))throw Error('Vendor GSTIN format is invalid');
+if(f.gstin&&f.pos&&f.gstin.slice(0,2)!==f.pos)throw Error('Vendor GSTIN state does not match place of supply');
+if(f.inv&&d.entries.some(e=>!e.revBy&&!e.revOf&&e.party===(f.party||'')&&e.inv===f.inv))throw Error('Duplicate bill/invoice number "'+f.inv+'" for this vendor');
+const pos=f.pos||d.set.state,intra=pos===d.set.state,c=intra?Math.floor(tax/2):0,s=intra?tax-c:0,i=intra?0:tax;
+const tl=[['1200',c],['1201',s],['1202',i]].filter(x=>x[1]);
+const crAcct=f.payAcct||'2000',isBill=!f.payAcct;
+const lines=[{c:f.cat,dr:tx,cr:0},...tl.map(x=>({c:x[0],dr:x[1],cr:0})),{c:crAcct,dr:0,cr:tot}];
+if(f.party&&!(d.par||[]).some(x=>x.name===f.party))(d.par??=[]).push({name:f.party,gstin:f.gstin||'',kind:'V'});
+return B.post({date:f.date,type:isBill?'PURCHASE':'PAYMENT',src:'expense',party:f.party||'',gstin:f.gstin||'',pos,narr:f.narr||(ac.name+(f.att?' ['+f.att+']':'')),lines,meta:{tx,c,s,i,rate,inv:f.inv||'',expCat:f.cat},k:isBill?'P+':undefined,ka:isBill?tot:0,due:f.due||'',inv:f.inv||'',att:f.att||''})},
+saveDraft(f){need('write');const d=D();d.drafts??=[];const id=f.id||uid();const item={...f,id,status:'DRAFT',updatedAt:Date.now(),by:db.users[S().uid].name};const ix=d.drafts.findIndex(x=>x.id===id);if(ix>=0)d.drafts[ix]=item;else d.drafts.push(item);audit('DRAFT_SAVE','draft',id,null,{kind:item.kind,type:item.type,amt:item.amt});save();return item},
+deleteDraft(id){need('write');const d=D();d.drafts=(d.drafts||[]).filter(x=>x.id!==id);audit('DRAFT_DELETE','draft',id,null,null);save()},
+postDraft(id){need('write');const d=D(),dr=(d.drafts||[]).find(x=>x.id===id);if(!dr)throw Error('Draft not found');const res=dr.kind==='EXPENSE'?B.expense(dr):B.voucher(dr);d.drafts=(d.drafts||[]).filter(x=>x.id!==id);save();return res},
+reverse(id){need('write');const o=D().entries.find(e=>e.id===id);if(o.revBy||o.revOf)throw Error('This entry is already reversed or is itself a reversal');const r=B.post({date:today(),type:o.type,narr:'Reversal of '+o.no,revOf:o.id,lines:o.lines.map(l=>({c:l.c,dr:l.cr,cr:l.dr}))});o.revBy=r.id;audit('REVERSE','entry',o.id,null,{by:r.no});save()},
+bal(from,to){const m={};D().entries.forEach(e=>{if((from&&e.date<from)||(to&&e.date>to))return;e.lines.forEach(l=>{const x=m[l.c]??={dr:0,cr:0};x.dr+=l.dr;x.cr+=l.cr})});return m},
+net(a,m){const x=m[a.code]||{dr:0,cr:0};return'AE'.includes(a.type)?x.dr-x.cr:x.cr-x.dr},
+rep(from,to){need('reports');const m=B.bal(from,to),acc=D().acc,sum=t=>acc.filter(a=>a.type==t).reduce((s,a)=>s+B.net(a,m),0);const inc=sum('I'),exp=sum('E');return{m,inc,exp,profit:inc-exp,A:sum('A'),L:sum('L'),Q:sum('Q')}},
+summary(f,t){need('reports');const r=B.rep(f,t),rb=B.rep(null,t),g=c=>rb.m[c]||{dr:0,cr:0},nd=c=>g(c).dr-g(c).cr,nc=c=>-nd(c);const out=nc('2100')+nc('2101')+nc('2102'),inp=nd('1200')+nd('1201')+nd('1202'),sales=nc('4000');
+const bankUnrec=(D().bank||[]).filter(x=>!x.m).reduce((s,x)=>s+x.amt,0);
+const currA=D().acc.filter(a=>a.type==='A'&&!['1500','1510'].includes(a.code)).reduce((s,a)=>s+B.net(a,rb.m),0);
+const currL=D().acc.filter(a=>a.type==='L'&&a.code!=='2200').reduce((s,a)=>s+B.net(a,rb.m),0);
+return{...r,cash:nd('1000')+nd('1010'),bankUnrec,rec:nd('1100'),pay:nc('2000'),out,inp,gst:out-inp,gm:sales?(sales-nd('5000'))/sales:null,nm:r.inc?r.profit/r.inc:null,currRatio:currL>0?currA/currL:null}},
+dailySummary(day){const dt=day||today(),d=D(),es=d.entries.filter(e=>e.date===dt&&!e.revOf&&!e.revBy);let sales=0,purchases=0,receipts=0,payments=0,expenses=0;
+es.forEach(e=>{if(e.type==='SALES')sales+=e.total;else if(e.type==='PURCHASE')purchases+=e.total;else if(e.type==='RECEIPT')receipts+=e.total;else if(e.type==='PAYMENT')payments+=e.total;if(e.src==='expense'||e.type==='PURCHASE')expenses+=e.lines.filter(l=>{const a=acct(l.c);return a&&a.type==='E'}).reduce((s,l)=>s+l.dr,0)});
+return{day:dt,todayCount:es.length,draftCount:(d.drafts||[]).length,postedCount:d.entries.filter(e=>!e.revOf&&!e.revBy).length,sales,purchases,receipts,payments,expenses}},
+preview(text){need('write');const d=D(),rows=parseCSV(text),h=rows.shift().map(x=>x.toLowerCase()),ix=k=>h.indexOf(k);if(['ref','date','account','debit','credit'].some(k=>ix(k)<0))throw Error('Header row must be: ref,date,account,debit,credit,narration');const g={};
+rows.forEach((r,n)=>{const k=r[ix('ref')];(g[k]??={ref:k,date:isoD(r[ix('date')]),narr:r[ix('narration')]||'',lines:[],errs:[]}).lines.push({n:n+2,a:r[ix('account')],dr:r[ix('debit')],cr:r[ix('credit')]})});
+const gs=Object.values(g).map(x=>{let dr=0,cr=0;x.pl=x.lines.map(l=>{const a=d.acc.find(a=>a.code==l.a)||d.acc.find(a=>a.name.toLowerCase()==(l.a||'').toLowerCase());if(!a)x.errs.push('Row '+l.n+': account "'+l.a+'" not found');const p=Math.round(Number(l.dr||0)*100),q=Math.round(Number(l.cr||0)*100);if(isNaN(p)||isNaN(q))x.errs.push('Row '+l.n+': amount is not a number');dr+=p;cr+=q;return{c:a&&a.code,dr:p,cr:q}});
+if(!x.date)x.errs.push('Date is invalid');else if(d.set.lock&&x.date<=d.set.lock)x.errs.push('Date is in a locked period');if(dr!==cr)x.errs.push('Entry does not balance ('+dr/100+' vs '+cr/100+')');return x});
+return{groups:gs,dupe:d.imports.some(i=>i.h===hs(text)&&!i.undone)}},
+importConfirm(text){need('write');const p=B.preview(text);if(p.dupe)throw Error('This file was already imported. Nothing was posted twice.');const ids=[];p.groups.filter(x=>!x.errs.length).forEach(x=>ids.push(B.post({date:x.date,type:'JOURNAL',narr:x.narr||'Imported '+x.ref,ref:x.ref,src:'import',lines:x.pl}).id));D().imports.push({h:hs(text),ids,at:Date.now(),undone:false});audit('IMPORT','batch',null,null,{posted:ids.length});save();return ids.length},
+importUndo(){need('write');const b=[...D().imports].reverse().find(i=>!i.undone);if(!b)throw Error('No import to undo');b.ids.forEach(i=>B.reverse(i));b.undone=true;save()}};
+const A32='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567',b32e=b=>{let s='',x=0,n=0;for(const y of b){x=x<<8|y;n+=8;while(n>=5){s+=A32[x>>>n-5&31];n-=5}x&=(1<<n)-1}return s},b32d=s=>{let x=0,n=0;const o=[];for(const c of s){x=x<<5|A32.indexOf(c);n+=5;if(n>=8){o.push(x>>>n-8&255);n-=8;x&=(1<<n)-1}}return new Uint8Array(o)};
+const totp=async(sec,t)=>{const k=await crypto.subtle.importKey('raw',b32d(sec),{name:'HMAC',hash:'SHA-1'},false,['sign']),c=new DataView(new ArrayBuffer(8));c.setUint32(4,Math.floor(t/3e4));const h=new Uint8Array(await crypto.subtle.sign('HMAC',k,c.buffer)),o=h[19]&15;return String(((h[o]&127)<<24|h[o+1]<<16|h[o+2]<<8|h[o+3])%1e6).padStart(6,'0')};
+const okTotp=async(sec,code)=>{for(const d of[-1,0,1])if(await totp(sec,Date.now()+d*3e4)===code)return true;return false};
+const curUserObj=()=>isPlatform()?db.platform.admins[S().uid]:db.users[S().uid];
+Object.assign(B,{
+mfaState:()=>!!curUserObj().mfa,mfaStart(){const s=b32e(crypto.getRandomValues(new Uint8Array(20)));curUserObj().pend=s;save();return s},
+async mfaOn(code){const u=curUserObj();if(!u.pend||!await okTotp(u.pend,code))throw Error('That code is incorrect');u.mfa=u.pend;delete u.pend;audit('MFA','user',u.id,false,true);save()},
+addParty(f){need('write');if(!f.name)throw Error('Enter a name');if(f.gstin&&!GSTIN.test(f.gstin))throw Error('GSTIN format is invalid');(D().par??=[]).push(f);audit('ADD_PARTY','party',f.name,null,f);save()},
+ageing(kind){const d=D(),o={};d.entries.filter(e=>e.k&&e.k[0]==kind&&e.party).forEach(e=>{const x=o[e.party]??={inv:[],cr:0};e.k[1]=='+'?x.inv.push({date:e.date,due:e.due||e.date,amt:e.ka}):x.cr+=e.ka});
+return Object.entries(o).map(([name,x])=>{let c=x.cr;x.inv.sort((a,b)=>a.date<b.date?-1:1).forEach(i=>{const u=Math.min(c,i.amt);i.open=i.amt-u;c-=u});const b=[0,0,0,0,0];x.inv.forEach(i=>{if(!i.open)return;const dd=Math.floor((Date.parse(today())-Date.parse(i.due))/864e5);b[dd<=0?0:dd<=30?1:dd<=60?2:dd<=90?3:4]+=i.open});return{name,b,tot:b.reduce((a,c)=>a+c,0)-c}})},
+addRec(f){need('write');P(f.amt);if(!f.name||!f.next||f.dr===f.cr)throw Error('Enter a name, a start date and two different accounts');(D().rec??=[]).push({...f,id:uid()});save()},
+runDue(){if(!can('write'))return 0;const d=D();let n=0;(d.rec||[]).forEach(r=>{let g=0;while(r.next<=today()&&g++<24){B.post({date:r.next,type:'JOURNAL',narr:r.name+' (recurring)',src:'recurring',lines:[{c:r.dr,dr:P(r.amt),cr:0},{c:r.cr,dr:0,cr:P(r.amt)}]});const t=new Date(r.next+'T00:00');t.setMonth(t.getMonth()+{M:1,Q:3,Y:12}[r.every]);r.next=new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,10);n++}});d.entries.filter(e=>e.autoRev&&e.autoRev<=today()&&!e.revBy&&!e.revOf).forEach(e=>{B.reverse(e.id);n++});if(n)save();return n},
+bankImport(text,ac){need('write');const b=D().bank??=[],rows=[];
+if(/<STMTTRN/i.test(text))(text.match(/<STMTTRN>[\s\S]*?(?=<\/STMTTRN>|<STMTTRN>|<\/BANKTRANLIST>)/gi)||[]).forEach(x=>{const g=k=>(x.match(new RegExp('<'+k+'>([^<\\r\\n]*)','i'))||[])[1]||'',t=g('DTPOSTED');rows.push([t.slice(0,4)+'-'+t.slice(4,6)+'-'+t.slice(6,8),g('NAME')||g('MEMO'),Math.round(parseFloat(g('TRNAMT'))*100)])});
+else{const r=parseCSV(text),h=r.shift().map(x=>x.toLowerCase()),i=k=>h.findIndex(x=>x.includes(k)),dc=i('desc')>=0?i('desc'):i('narr');r.forEach(c=>rows.push([isoD(c[i('date')]),c[dc]||'',Math.round((i('amount')>=0?Number(c[i('amount')]):Number(c[i('credit')]||0)-Number(c[i('debit')]||0))*100)]))}
+const seen={};let n=0;rows.forEach(([date,desc,amt])=>{const base=ac+date+desc+amt,o=seen[base]=(seen[base]||0)+1,k=hs(base+o);if(!date||isNaN(amt)||b.some(x=>x.k===k))return;b.push({k,ac,date,desc,amt,m:null});n++});audit('BANKIMPORT','bank',ac,null,{n});save();return n},
+bankMatch(ac){need('write');const d=D(),used=new Set((d.bank||[]).map(x=>x.m).filter(Boolean));let n=0;(d.bank||[]).filter(x=>x.ac==ac&&!x.m).forEach(x=>{const e=d.entries.find(e=>!used.has(e.id)&&Math.abs(Date.parse(e.date)-Date.parse(x.date))<=7*864e5&&e.lines.some(l=>l.c==ac&&l.dr-l.cr==x.amt));if(e){x.m=e.id;used.add(e.id);n++}});save();return n},
+bankRule(f){need('write');if(!f.k)throw Error('Enter the text to look for');(D().rules??=[]).push(f);save()},
+bankPost(ac){need('write');const d=D();let n=0;(d.bank||[]).filter(x=>x.ac==ac&&!x.m).forEach(x=>{const r=(d.rules||[]).find(r=>x.desc.toLowerCase().includes(r.k.toLowerCase()));if(!r)return;const a=Math.abs(x.amt),e=B.post({date:x.date,type:'JOURNAL',narr:x.desc,src:'bank',lines:x.amt>0?[{c:ac,dr:a,cr:0},{c:r.c,dr:0,cr:a}]:[{c:r.c,dr:a,cr:0},{c:ac,dr:0,cr:a}]});x.m=e.id;n++});save();return n},
+tdsPay(f){need('write');const a=P(f.amt);return f.rec?B.post({date:f.date,type:'RECEIPT',party:f.party,narr:'TDS deducted by customer',k:'R-',ka:a,lines:[{c:'1210',dr:a,cr:0},{c:'1100',dr:0,cr:a}]}):B.post({date:f.date,type:'PAYMENT',narr:'TDS challan '+(f.ch||''),lines:[{c:'2120',dr:a,cr:0},{c:f.bank,dr:0,cr:a}]})},
+g2bImport(t){need('write');const j=JSON.parse(t),o=[];((j.data||j).docdata||j.data||{}).b2b?.forEach(s=>s.inv.forEach(i=>{const it=i.items||[i],sm=k=>it.reduce((a,x)=>a+Math.round((x[k]||0)*100),0);o.push({g:s.ctin,n:i.inum,tx:sm('txval'),tax:sm('igst')+sm('cgst')+sm('sgst')})}));if(!o.length)throw Error('No B2B invoices found in this GSTR-2B file');D().g2b=o;audit('GSTR2B','import',null,null,{n:o.length});save();return o.length},
+g2bMatch(){const d=D(),pu=d.entries.filter(e=>e.type=='PURCHASE'&&e.meta),out=[],used=new Set();(d.g2b||[]).forEach(r=>{const e=pu.find(e=>e.gstin==r.g&&e.meta.inv==r.n);if(!e)return out.push([r.g,r.n,'Extra in GSTR-2B, not in books',Pp(r.tx),Pp(r.tax)]);used.add(e.id);const tx=e.meta.c+e.meta.s+e.meta.i;out.push([r.g,r.n,e.meta.tx==r.tx&&tx==r.tax?'Matched':'Mismatch: books '+inr(e.meta.tx)+' taxable, '+inr(tx)+' tax',Pp(r.tx),Pp(r.tax)])});pu.filter(e=>!used.has(e.id)).forEach(e=>out.push([e.gstin||'',e.meta.inv||e.no,'Missing in GSTR-2B: hold the credit',Pp(e.meta.tx),Pp(e.meta.c+e.meta.s+e.meta.i)]));return out},
+saveSheet(f){need('write');const u=(f.url||'').trim();if(u&&!/^https:\/\/script\.google\.com\//i.test(u))throw Error('Enter a valid Google Apps Script Web App URL (https://script.google.com/...)');const s=D().set;s.sheetUrl=u;s.sheetSecret=(f.secret||'').trim();s.sheetAuto=!!f.auto;audit('SHEET_CFG','tenant',S().tid,null,{connected:!!u,auto:!!f.auto});save()},
+sheetPayload(){const d=D(),accMap=Object.fromEntries(d.acc.map(a=>[a.code,a.name])),stName=(STATES.find(x=>x[0]==d.set.state)||[])[1]||d.set.state;
+const m=B.bal(),sum=t=>d.acc.filter(a=>a.type==t).reduce((s,a)=>s+B.net(a,m),0),inc=sum('I'),exp=sum('E'),g=c=>m[c]||{dr:0,cr:0},nd=c=>g(c).dr-g(c).cr,nc=c=>-nd(c),out=nc('2100')+nc('2101')+nc('2102'),inp=nd('1200')+nd('1201')+nd('1202');
+const entries=[];d.entries.forEach(e=>e.lines.forEach(l=>entries.push([e.no,e.date,VT[e.type]||e.type,e.party||'',e.gstin||'',e.pos||'',e.inv||'',e.due||'',l.c,accMap[l.c]||l.c,l.dr/100,l.cr/100,e.narr||'',e.revBy?'Reversed':e.revOf?'Reversal':'Posted'])));
+const accounts=d.acc.map(a=>[a.code,a.name,TY[a.type],a.sys?'Yes':'No',a.on?'Active':'Inactive']);
+const gstr1=d.entries.filter(e=>e.type=='SALES'&&e.meta).map(e=>[e.no,e.date,e.party||'',e.gstin||'',e.pos||'',e.meta.tx/100,e.meta.c/100,e.meta.s/100,e.meta.i/100]);
+const tds=d.entries.filter(e=>e.meta&&e.meta.sec).map(e=>['Q'+(((+e.date.slice(5,7)+8)%12/3|0)+1),e.date,e.party||'',e.meta.sec,e.meta.tx/100,e.meta.tds/100]);
+const parties=(d.par||[]).map(p=>[p.name,p.gstin||'',p.kind=='C'?'Customer':'Vendor']);
+const summary=[['Business',d.set.name],['Home State',stName],['GSTIN',d.set.gstin||'—'],['PAN',d.set.pan||'—'],['Cash & Bank (INR)',(nd('1000')+nd('1010'))/100],['Income (INR)',inc/100],['Expenses (INR)',exp/100],['Net Profit (INR)',(inc-exp)/100],['Receivables (INR)',nd('1100')/100],['Payables (INR)',nc('2000')/100],['Output GST (INR)',out/100],['Input Tax Credit (INR)',inp/100],['Net GST Payable (INR)',(out-inp)/100],['Last Synced',new Date().toLocaleString('en-IN')]];
+return{secret:d.set.sheetSecret||'',business:d.set.name,summary,entries,accounts,gstr1,tds,parties}},
+async syncSheet(silent=false){need('write');const d=D();if(!d.set.sheetUrl)throw Error('Paste your Google Apps Script Web App URL and click Save connection first');
+let res;try{res=await fetch(d.set.sheetUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(B.sheetPayload()),redirect:'follow'})}catch(err){if(!silent)throw Error('Could not reach Google Sheet. Check the URL and ensure deployment access is set to Anyone.');return}
+const txt=await res.text();let j={};try{j=JSON.parse(txt)}catch{}
+if(!res.ok||j.ok===false){if(!silent)throw Error(j.error||'Google Sheet rejected the sync (HTTP '+res.status+')');return}
+d.set.sheetLastSync=Date.now();save();if(!silent)notify('Synced '+d.entries.length+' entries & '+d.acc.length+' accounts to Google Sheets',1)},
+platformOverview(){need('platform');return{tenants:Object.keys(db.tenants).length,users:Object.keys(db.users).length,plans:(db.platform.plans||[]).length,templates:Object.keys(db.platform.templates||{}).length,settings:db.platform.settings,audit:[...(db.platform.audit||[])].reverse().slice(0,40)}},
+platformTenants(){need('platform');return Object.values(db.tenants).map(t=>{const s=(db.data[t.id]&&db.data[t.id].set)||{};const mc=db.members.filter(m=>m.t===t.id).length;return{id:t.id,name:t.name,state:s.state||'33',tpl:s.tpl||'General company',plan:(s.billing&&s.billing.plan)||'—',status:(s.billing&&s.billing.status)||'Active',members:mc}})},
+publicPlans:()=>db.platform.plans||[],
+platformPlans(){need('platform');return db.platform.plans||[]},
+platformSavePlan(f){need('platform');if(!f.name)throw Error('Enter a plan name');const pl=db.platform.plans??=[];const ix=pl.findIndex(x=>x.id===f.id||x.name.toLowerCase()===f.name.toLowerCase());const rec={id:f.id||uid(),name:f.name,priceInr:Math.max(0,Number(f.priceInr||0)),maxUsers:Math.max(1,Number(f.maxUsers||5)),active:f.active!==false};if(ix>=0)pl[ix]=rec;else pl.push(rec);audit('PLATFORM_PLAN','plan',rec.id,null,rec);save()},
+platformTemplates(){need('platform');return db.platform.templates||{}},
+platformSaveTemplate(name,spec){need('platform');if(!name)throw Error('Enter template name');db.platform.templates[name]=spec||'';audit('PLATFORM_TPL','template',name,null,{spec});save()},
+platformSettings(){need('platform');return db.platform.settings},
+platformSaveSettings(f){need('platform');const b={...db.platform.settings};Object.assign(db.platform.settings,f);audit('PLATFORM_SETTINGS','platform','settings',b,db.platform.settings);save()},
+clearRecords(){need('ownerOnly');const d=D();d.entries=[];d.drafts=[];d.par=[];d.bank=[];d.rules=[];d.rec=[];d.imports=[];d.g2b=[];d.audit=[];save()}});
+return B})();
+
+/* ================= FRONTEND ================= */
+const $=s=>document.querySelector(s),v=i=>($('#'+i)||{value:''}).value.trim(),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const inr=p=>{const n=p<0,a=Math.abs(p),r=String(Math.floor(a/100));let s=r.length>3?r.slice(0,-3).replace(/\B(?=(\d{2})+(?!\d))/g,',')+','+r.slice(-3):r;return(n?'-':'')+'₹'+s+'.'+String(a%100).padStart(2,'0')};
+const fd=d=>d?d.split('-').reverse().join('-'):'',Pp=p=>({p}),pct=x=>x==null?'—':(x*100).toFixed(1)+'%';
+const ui={page:'dash',arg:null,auth:'login',landingPage:'home',rep:'tb',from:'',to:'',imp:null,txt:'',msg:null,dlg:null,navOpen:false,heroAnimated:false,openGroups:{}};let EX=[];
+
+const THEME_KEY='able_theme_v2';
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  try{localStorage.setItem(THEME_KEY,t)}catch{}
+}
+applyTheme((()=>{try{return localStorage.getItem(THEME_KEY)||'dark'}catch{return 'dark'}})());
+function toggleTheme(){
+  const cur=document.documentElement.getAttribute('data-theme')||'dark';
+  applyTheme(cur==='dark'?'light':'dark');
+  render();
+}
+
+function toggleNav(open){
+  ui.navOpen=open;
+  const sb=$('#sidebar-host'),sc=$('#sidebar-scrim');
+  if(sb)sb.classList.toggle('open',!!open);
+  if(sc)sc.classList.toggle('open',!!open);
+}
+
+const notify=(t,ok=0)=>{ui.msg={t,ok};render()};
+const askConfirm=(t,fn)=>{ui.dlg={type:'confirm',t,fn};render()};
+const askPrompt=(t,val,fn)=>{ui.dlg={type:'prompt',t,val:val||'',fn};render()};
+const dlgDone=ok=>{const d=ui.dlg;ui.dlg=null;if(!d||!ok)return render();const val=d.type=='prompt'?v('dlg-in'):true;render();if(d.type=='prompt'&&!val)return;act(()=>d.fn(val))};
+
+const msgBox=()=>ui.msg?`<div class="msg ${ui.msg.ok?'ok':''}"><span>${esc(ui.msg.t)}</span><button type="button" class="o s" onclick="ui.msg=null;render()">Dismiss</button></div>`:'';
+
+function renderModal(){
+  const mr=$('#modal-root');
+  if(!ui.dlg){mr.hidden=true;mr.setAttribute('aria-hidden','true');mr.innerHTML='';return}
+  mr.hidden=false;mr.setAttribute('aria-hidden','false');
+  mr.innerHTML=`<div class="dlg" role="dialog" aria-modal="true"><h3>${esc(ui.dlg.t)}</h3>${ui.dlg.type=='prompt'?`<input id="dlg-in" value="${esc(ui.dlg.val)}" onkeydown="if(event.key==='Enter')dlgDone(1)">`:''}<div class="row" style="justify-content:flex-end;margin-top:16px"><button type="button" class="o" onclick="dlgDone(0)">Cancel</button><button type="button" onclick="dlgDone(1)">Confirm</button></div></div>`;
+  const inp=$('#dlg-in');if(inp){inp.focus();inp.select()}
+}
+
+function renderToast(){
+  const th=$('#toast-host');
+  if(!B.signedIn()||!ui.msg){th.hidden=true;th.innerHTML='';return}
+  th.hidden=false;
+  th.innerHTML=`<div class="msg ${ui.msg.ok?'ok':''}"><span>${esc(ui.msg.t)}</span><button type="button" class="o s" onclick="ui.msg=null;renderToast()">Dismiss</button></div>`;
+}
+
+const act=fn=>{try{const r=fn();if(r&&r.catch)r.catch(e=>notify(e.message))}catch(e){notify(e.message)}};
+const ICO={
+  ov:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  acc:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+  bk:'<path d="M3 10h18M5 10v7M9 10v7M15 10v7M19 10v7M2 20h20M12 3 2 8h20L12 3z"/>',
+  tax:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>',
+  adm:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.74 0-1.25.4-1.51 1z"/>'
+};
+const ROLE_HOME={OWNER:'dash',ADMIN:'dash',BOOKKEEPER:'bkdash',ACCOUNTANT:'cadash',VIEWER:'vdash',PLATFORM_ADMIN:'padmin'};
+const NAV_BY_ROLE={
+  OWNER:[
+    {label:'Overview',ico:ICO.ov,items:[['dash','Owner Dashboard'],['audit','Audit Activity']]},
+    {label:'Accounting',ico:ICO.acc,items:[['coa','Chart of accounts'],['vou','Vouchers & journals'],['exp','Expenses & bills'],['drafts','Drafts & pending'],['led','General ledger'],['daybook','Day Book']]},
+    {label:'Banking & Parties',ico:ICO.bk,items:[['bank','Bank reconciliation'],['par','Customers & vendors']]},
+    {label:'Tax & Reporting',ico:ICO.tax,items:[['gst','GST & compliance'],['tds','TDS & GSTR-2B'],['rep','Financial reports']]},
+    {label:'Administration',ico:ICO.adm,items:[['io','Import & export'],['usr','Users & roles'],['set','Business settings'],['bill','Subscription & billing']]}
+  ],
+  ADMIN:[
+    {label:'Overview',ico:ICO.ov,items:[['dash','Business Admin Dashboard'],['audit','Audit logs']]},
+    {label:'Administration',ico:ICO.adm,items:[['usr','User management'],['set','Business settings']]},
+    {label:'Accounting',ico:ICO.acc,items:[['coa','Chart of accounts'],['vou','Vouchers & journals'],['exp','Expenses & bills'],['drafts','Drafts & pending'],['led','General ledger'],['daybook','Day Book']]},
+    {label:'Banking & Parties',ico:ICO.bk,items:[['bank','Bank reconciliation'],['par','Customers & vendors']]},
+    {label:'Tax & Reporting',ico:ICO.tax,items:[['gst','GST & compliance'],['tds','TDS & GSTR-2B'],['rep','Reports'],['io','Import & export']]}
+  ],
+  BOOKKEEPER:[
+    {label:'Daily Workspace',ico:ICO.ov,items:[['bkdash','Daily Dashboard'],['vou','New transaction / vouchers'],['exp','Expenses & vendor bills'],['drafts','Drafts & pending']]},
+    {label:'Ledgers & Operations',ico:ICO.acc,items:[['led','General ledger'],['daybook','Day Book'],['coa','Chart of accounts'],['par','Customers & vendors'],['bank','Bank reconciliation']]},
+    {label:'Data & History',ico:ICO.tax,items:[['io','Import data'],['hist','Transaction history']]}
+  ],
+  ACCOUNTANT:[
+    {label:'Review Workspace',ico:ICO.ov,items:[['cadash','Books overview'],['coa','Chart of accounts'],['lock','Period lock & tax rules']]},
+    {label:'Journals & Ledgers',ico:ICO.acc,items:[['vou','Vouchers & journals'],['exp','Expenses & bills'],['drafts','Drafts & pending'],['led','General ledger'],['daybook','Day Book']]},
+    {label:'Statements & Ageing',ico:ICO.tax,items:[['tb','Trial Balance'],['pl','Profit & Loss'],['bs','Balance Sheet'],['cf','Cash Flow & Schedule III'],['par','Receivables & payables ageing']]},
+    {label:'Tax & Reconciliation',ico:ICO.bk,items:[['gst','GST & working papers'],['tds','TDS & GSTR-2B'],['bank','Reconciliation review'],['io','Exports & imports']]}
+  ],
+  VIEWER:[
+    {label:'Reports Overview',ico:ICO.ov,items:[['vdash','Reports Dashboard']]},
+    {label:'Financial Statements',ico:ICO.tax,items:[['pl','Profit & Loss'],['bs','Balance Sheet'],['tb','Trial Balance'],['cf','Cash Flow']]},
+    {label:'Ledgers & Tax',ico:ICO.acc,items:[['led','General ledger'],['daybook','Day Book'],['ar','Receivables ageing'],['ap','Payables ageing'],['taxrep','Tax report']]}
+  ],
+  PLATFORM_ADMIN:[
+    {label:'Platform Console',ico:ICO.adm,items:[['padmin','Platform overview'],['ptenants','Tenants'],['pplans','Plans & subscriptions'],['ptpl','Industry templates'],['pset','Platform settings'],['paudit','Platform operations']]}
+  ]
+};
+const navGroupsForRole=()=>{const r=B.role();return NAV_BY_ROLE[r]||[]};
+const allowedPagesForRole=()=>{const r=B.role(),gs=NAV_BY_ROLE[r]||[],s=new Set(gs.flatMap(g=>g.items.map(x=>x[0])));if(r==='OWNER'||r==='ADMIN')s.add('lock');if(r==='ACCOUNTANT')s.add('rep');return s};
+const openGroupForPage=p=>{const g=navGroupsForRole().find(x=>x.items.some(([k])=>k===p));if(g)ui.openGroups[g.label]=true};
+const ensureActiveGroupOpen=()=>{const g=navGroupsForRole().find(x=>x.items.some(([k])=>k===ui.page));if(g&&ui.openGroups[g.label]===undefined)ui.openGroups[g.label]=true};
+function toggleNavGroup(label){
+  ui.openGroups[label]=!ui.openGroups[label];
+  if(typeof renderSidebar==='function'&&$('#sidebar-host')&&B.signedIn())renderSidebar();
+  else render();
+}
+const go=(p,a)=>{
+  const r=B.role(),allowed=allowedPagesForRole();
+  const target=allowed.has(p)?p:(ROLE_HOME[r]||'dash');
+  if(target!==p)notify('Your role ('+(ROLE_LABELS[r]||r)+') does not have access to that view.');
+  ui.page=target;ui.arg=a||null;ui.msg=null;ui.navOpen=false;openGroupForPage(target);render();
+};
+const goLanding=(p,authMode)=>{ui.landingPage=p||'home';if(authMode)ui.auth=authMode;ui.heroAnimated=false;ui.msg=null;render();window.scrollTo({top:0,behavior:'smooth'})};
+
+const tbl=(name,head,rows,nc=[])=>{
+  const keep=head.map((h,j)=>h==='Actions'?false:true);
+  const exHead=head.filter((_,j)=>keep[j]);
+  const exRows=rows.map(r=>r.filter((_,j)=>keep[j]).map(c=>c&&c.p!==undefined?c.p/100:c&&c.html?'':c));
+  const pdfRows=rows.map(r=>r.filter((_,j)=>keep[j]).map(c=>c&&c.p!==undefined?inrPdf(c.p):c&&c.html?'':String(c??'')));
+  const pdfNc=[];let nj=0;head.forEach((_,j)=>{if(keep[j]){if(nc.includes(j))pdfNc.push(nj);nj++}});
+  const i=EX.push({name,head:exHead,rows:exRows,pdfRows,nc:pdfNc})-1;
+  return`<div class="tbl-toolbar"><button type="button" class="o s" onclick="expCsv(${i})">Export to Excel</button><button type="button" class="o s" onclick="savePdf(${i})">Save as PDF</button></div><div class="wrap"><table><thead><tr>${head.map((h,j)=>`<th class="${nc.includes(j)?'n':''}">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,j)=>`<td class="${nc.includes(j)?'n':''}">${c&&c.p!==undefined?inr(c.p):c&&c.html?c.html:esc(c)}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${head.length}" class="m">Nothing here yet.</td></tr>`}</tbody></table></div>`;
+};
+
+function dlBin(name,data,type){
+  const url=URL.createObjectURL(new Blob([data],{type}));
+  const a=document.createElement('a');
+  a.href=url;a.download=name;a.style.display='none';
+  document.body.appendChild(a);a.click();
+  setTimeout(()=>{a.remove();URL.revokeObjectURL(url)},1500);
+}
+function dl(name,text,type='text/csv'){dlBin(name,'\ufeff'+text,type)}
+const csv=(h,r)=>[h,...r].map(x=>x.map(c=>/[",\n]/.test(c=String(c??''))?'"'+c.replace(/"/g,'""')+'"':c).join(',')).join('\n');
+function expCsv(i){
+  const t=EX[i];if(!t)return;
+  if(window.XLSX){
+    try{
+      const w=XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(w,XLSX.utils.aoa_to_sheet([t.head,...t.rows]),'Sheet1');
+      const out=XLSX.write(w,{bookType:'xlsx',type:'array'});
+      dlBin(t.name+'.xlsx',new Uint8Array(out),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+      notify('Exported '+t.name+'.xlsx',1);
+      return;
+    }catch{}
+  }
+  dl(t.name+'.csv',csv(t.head,t.rows));
+  notify('Exported '+t.name+'.csv',1);
+}
+
+const inrPdf=p=>{const n=p<0,a=Math.abs(p),r=String(Math.floor(a/100));let s=r.length>3?r.slice(0,-3).replace(/\B(?=(\d{2})+(?!\d))/g,',')+','+r.slice(-3):r;return(n?'-':'')+'Rs. '+s+'.'+String(a%100).padStart(2,'0')};
+const pdfSafe=s=>String(s??'').replace(/₹/g,'Rs. ').replace(/[\u2013\u2014]/g,'-').replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/\u2192/g,'->').replace(/[^\x20-\x7e]/g,' ');
+const pdfEsc=s=>pdfSafe(s).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');
+const pdfW=(s,sz,bold)=>{let w=0;for(const ch of pdfSafe(s)){if('il.,:;|!\' '.includes(ch))w+=0.28;else if('fjtI-()[]/'.includes(ch))w+=0.34;else if('mwMW@%&QGOD'.includes(ch))w+=0.76;else if(ch>='A'&&ch<='Z')w+=0.66;else if(ch>='0'&&ch<='9')w+=0.56;else w+=0.52}return w*sz*(bold?1.05:1)};
+function pdfWrap(str,maxW,sz,bold){
+  const s=pdfSafe(str).trim();if(!s)return[''];
+  if(pdfW(s,sz,bold)<=maxW)return[s];
+  const out=[];let cur='';
+  for(const word of s.split(/\s+/)){
+    const next=cur?cur+' '+word:word;
+    if(pdfW(next,sz,bold)<=maxW){cur=next;continue}
+    if(cur){out.push(cur);cur=''}
+    if(pdfW(word,sz,bold)<=maxW){cur=word}else{
+      let part='';
+      for(const ch of word){if(pdfW(part+ch,sz,bold)>maxW&&part){out.push(part);part=ch}else part+=ch}
+      cur=part;
+    }
+  }
+  if(cur)out.push(cur);
+  return out.length?out:[''];
+}
+function buildTablePdf(title,biz,head,rows,nc){
+  const land=head.length>5,W=land?842:595,H=land?595:842,ML=36,MR=36,MB=38,PW=W-ML-MR;
+  const weights=head.map((h,j)=>{
+    let mx=Math.max(pdfW(h,8.5,true)+14,42);
+    for(let r=0;r<Math.min(rows.length,40);r++)mx=Math.max(mx,Math.min(pdfW(rows[r][j]??'',8,false)+14,190));
+    return mx;
+  });
+  const totW=weights.reduce((a,b)=>a+b,0)||1;
+  const colW=weights.map(w=>w/totW*PW);
+  const colX=[];let cx=ML;colW.forEach(w=>{colX.push(cx);cx+=w});
+  const hLines=head.map((h,j)=>pdfWrap(h,colW[j]-10,8.5,true));
+  const hMax=Math.max(1,...hLines.map(l=>l.length));
+  const headH=hMax*11+10;
+  const pages=[];let ops=[],y=0;
+  const stamp=new Date().toLocaleString('en-IN');
+  const startPage=()=>{
+    ops=[];
+    ops.push('0.07 0.08 0.11 rg');
+    ops.push(`BT /F2 12 Tf ${ML} ${H-32} Td (${pdfEsc('ABLE Heat Engineering')}) Tj ET`);
+    const meta=biz+'  |  '+stamp;
+    ops.push('0.38 0.42 0.48 rg');
+    ops.push(`BT /F1 8.5 Tf ${(W-MR-pdfW(meta,8.5,false)).toFixed(2)} ${H-32} Td (${pdfEsc(meta)}) Tj ET`);
+    ops.push('0.92 0.36 0.06 RG 1.4 w');
+    ops.push(`${ML} ${H-39} m ${W-MR} ${H-39} l S`);
+    ops.push('0.07 0.08 0.11 rg');
+    ops.push(`BT /F2 13.5 Tf ${ML} ${H-57} Td (${pdfEsc(title)}) Tj ET`);
+    y=H-72;
+    ops.push('0.09 0.11 0.15 rg');
+    ops.push(`${ML} ${(y-headH).toFixed(2)} ${PW.toFixed(2)} ${headH.toFixed(2)} re f`);
+    ops.push('1 1 1 rg');
+    head.forEach((_,j)=>{
+      hLines[j].forEach((ln,li)=>{
+        const lx=nc.includes(j)?colX[j]+colW[j]-5-pdfW(ln,8.5,true):colX[j]+5;
+        ops.push(`BT /F2 8.5 Tf ${lx.toFixed(2)} ${(y-13-li*11).toFixed(2)} Td (${pdfEsc(ln)}) Tj ET`);
+      });
+    });
+    y-=headH;
+    pages.push(ops);
+  };
+  startPage();
+  const bodyRows=rows.length?rows:[[...head.map((_,j)=>j===0?'Nothing here yet.':'')]];
+  bodyRows.forEach((row,ri)=>{
+    const cellLines=head.map((_,j)=>pdfWrap(row[j]??'',colW[j]-10,8,false));
+    const maxL=Math.max(1,...cellLines.map(l=>l.length));
+    const rowH=maxL*11+8;
+    if(y-rowH<MB+16)startPage();
+    if(ri%2===1){
+      ops.push('0.965 0.968 0.975 rg');
+      ops.push(`${ML} ${(y-rowH).toFixed(2)} ${PW.toFixed(2)} ${rowH.toFixed(2)} re f`);
+    }
+    ops.push('0.86 0.88 0.91 RG 0.5 w');
+    ops.push(`${ML} ${(y-rowH).toFixed(2)} m ${W-MR} ${(y-rowH).toFixed(2)} l S`);
+    ops.push('0.10 0.12 0.16 rg');
+    cellLines.forEach((lines,j)=>{
+      lines.forEach((ln,li)=>{
+        if(!ln)return;
+        const lx=nc.includes(j)?colX[j]+colW[j]-5-pdfW(ln,8,false):colX[j]+5;
+        ops.push(`BT /F1 8 Tf ${lx.toFixed(2)} ${(y-12-li*11).toFixed(2)} Td (${pdfEsc(ln)}) Tj ET`);
+      });
+    });
+    y-=rowH;
+  });
+  pages.forEach((pOps,pi)=>{
+    const pgTxt=`Page ${pi+1} of ${pages.length}`;
+    pOps.push('0.45 0.49 0.55 rg');
+    pOps.push(`BT /F1 8 Tf ${ML} 20 Td (${pdfEsc('ABLE Heat Engineering - Financial Report')}) Tj ET`);
+    pOps.push(`BT /F1 8 Tf ${(W-MR-pdfW(pgTxt,8,false)).toFixed(2)} 20 Td (${pdfEsc(pgTxt)}) Tj ET`);
+  });
+  const objs=[];
+  objs[1]='<< /Type /Catalog /Pages 2 0 R >>';
+  objs[3]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>';
+  objs[4]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>';
+  const pageIds=[];
+  pages.forEach(pOps=>{
+    const stream=pOps.join('\n');
+    const cId=objs.length;objs[cId]=`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`;
+    const pId=objs.length;objs[pId]=`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${cId} 0 R >>`;
+    pageIds.push(pId);
+  });
+  objs[2]=`<< /Type /Pages /Kids [${pageIds.map(id=>id+' 0 R').join(' ')}] /Count ${pageIds.length} >>`;
+  let out='%PDF-1.4\n';const off=[0];
+  for(let id=1;id<objs.length;id++){off[id]=out.length;out+=`${id} 0 obj\n${objs[id]}\nendobj\n`}
+  const xrefOff=out.length;
+  out+=`xref\n0 ${objs.length}\n0000000000 65535 f \n`;
+  for(let id=1;id<objs.length;id++)out+=String(off[id]).padStart(10,'0')+' 00000 n \n';
+  out+=`trailer\n<< /Size ${objs.length} /Root 1 0 R >>\nstartxref\n${xrefOff}\n%%EOF`;
+  const bytes=new Uint8Array(out.length);
+  for(let k=0;k<out.length;k++)bytes[k]=out.charCodeAt(k)&255;
+  return bytes;
+}
+function savePdf(i){
+  const t=EX[i];if(!t)return;
+  const title=t.name.replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+  const biz=(B.signedIn()&&B.me().biz)||'Workspace';
+  const bytes=buildTablePdf(title,biz,t.head,t.pdfRows,t.nc);
+  dlBin(t.name+'.pdf',bytes,'application/pdf');
+  notify('Saved '+t.name+'.pdf',1);
+}
+const opts=(l,s)=>l.map(([k,t])=>`<option value="${esc(k)}"${k==s?' selected':''}>${esc(t)}</option>`).join('');
+const accOpts=(s,f)=>opts(B.d().acc.filter(a=>a.on&&(!f||f(a))).map(a=>[a.code,a.code+' '+a.name]),s);
+
+function render(){
+  EX=[];
+  const landing=$('#landing-host'),landingContent=$('#landing-content'),shell=$('#shell');
+  if(!B.signedIn()){
+    shell.hidden=true;
+    landing.hidden=false;
+    landingContent.innerHTML=pgAuth();
+    ui.heroAnimated=true;
+    const vid=$('#landing-bg-video');
+    if(vid&&vid.paused){vid.play().catch(()=>{})}
+    renderModal();
+    renderToast();
+    return;
+  }
+  ui.heroAnimated=false;
+  landing.hidden=true;
+  shell.hidden=false;
+  const r=B.role();
+  if(r!=='PLATFORM_ADMIN'){try{B.runDue()}catch(e){}}
+  const allowed=allowedPagesForRole();
+  if(!allowed.has(ui.page))ui.page=ROLE_HOME[r]||'dash';
+  ensureActiveGroupOpen();
+  const views={
+    dash:pgDash,bkdash:pgBookkeeperDash,cadash:pgCaDash,vdash:pgViewerDash,
+    coa:pgCoa,vou:pgVou,exp:pgExp,drafts:pgDrafts,hist:pgHist,
+    led:pgLed,daybook:()=>pgLed(true),
+    rep:pgRep,tb:()=>pgRep('tb'),pl:()=>pgRep('pl'),bs:()=>pgRep('bs'),cf:()=>pgRep('cf'),
+    bank:pgBank,par:pgPar,ar:()=>pgAgeOnly('R'),ap:()=>pgAgeOnly('P'),
+    tds:pgTds,gst:pgGst,taxrep:pgTaxRep,io:pgIo,
+    usr:pgUsr,set:pgSet,bill:pgBill,lock:pgLock,audit:pgAudit,
+    padmin:pgPAdmin,ptenants:pgPTenants,pplans:pgPPlans,ptpl:pgPTpl,pset:pgPSet,paudit:pgPAudit
+  };
+  const pg=(views[ui.page]||views[ROLE_HOME[r]])();
+  renderSidebar();
+
+  const isDark=(document.documentElement.getAttribute('data-theme')||'dark')==='dark';
+  $('#mobile-nav-host').innerHTML=`
+    <button type="button" class="o s" onclick="toggleNav(true)">Menu</button>
+    <span class="brand-wordmark" style="font-size:15px">ABLE Heat Engineering</span>
+    <button type="button" class="o s" onclick="toggleTheme()">${isDark?'Light':'Dark'}</button>
+  `;
+
+  const footerMeta=r==='PLATFORM_ADMIN'
+    ?'ABLE Heat Engineering · Platform Admin Console · INR · April–March'
+    :'ABLE Heat Engineering · INR only · FY '+(B.d().set.state?'April–March':'');
+  $('#main').innerHTML=`
+    <div class="view-enter">
+      ${pg}
+      <footer class="workspace-footer">
+        <span>${footerMeta}</span>
+        <span>${r==='PLATFORM_ADMIN'?'Platform-level administration. Tenant financial books remain isolated.':'Data stored locally in this browser. Confirm statutory tax rules with a Chartered Accountant.'}</span>
+      </footer>
+    </div>
+  `;
+
+  if(ui.page=='vou')vt();
+  renderModal();
+  renderToast();
+}
+
+function renderSidebar(){
+  const me=B.me(),navGroups=navGroupsForRole(),isDark=(document.documentElement.getAttribute('data-theme')||'dark')==='dark';
+  const sb=$('#sidebar-host');
+  sb.classList.toggle('open',!!ui.navOpen);
+  $('#sidebar-scrim').classList.toggle('open',!!ui.navOpen);
+  sb.innerHTML=`
+    <div class="sidebar-top">
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-title">ABLE Heat Engineering</div>
+        <div class="sidebar-brand-biz">${esc(me.biz)}</div>
+      </div>
+      <nav class="sidebar-nav" aria-label="Primary">
+        ${navGroups.map(g=>{
+          const hasActive=g.items.some(([k])=>k===ui.page);
+          const isOpen=!!ui.openGroups[g.label];
+          return`
+            <div class="sidebar-group">
+              <button type="button" class="sidebar-group-btn ${isOpen?'open':''} ${hasActive?'has-active':''}" aria-expanded="${isOpen?'true':'false'}" onclick="toggleNavGroup('${esc(g.label)}')">
+                <span class="sidebar-group-head">
+                  <svg class="sidebar-group-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${g.ico}</svg>
+                  <span>${esc(g.label)}</span>
+                </span>
+                <svg class="sidebar-group-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+              ${isOpen?`<div class="sidebar-group-items">${g.items.map(([k,t])=>`<button type="button" class="nav-link ${ui.page==k?'on':''}" onclick="go('${k}')">${esc(t)}</button>`).join('')}</div>`:''}
+            </div>
+          `;
+        }).join('')}
+      </nav>
+    </div>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <strong>${esc(me.name)}</strong>
+        <div class="sidebar-user-meta">${esc(ROLE_LABELS[me.role]||me.role)}</div>
+      </div>
+      <div class="sidebar-actions">
+        <button type="button" class="o s" onclick="toggleTheme()">${isDark?'Light mode':'Dark mode'}</button>
+        <button type="button" class="o s" onclick="ui.msg=null;B.logout();render()">Sign out</button>
+      </div>
+    </div>
+  `;
+}
+
+const LANDING_PAGES={
+  capabilities:{
+    kicker:'01 · Core Accounting',
+    title:'Vouchers, Ledgers &',
+    accent:'Double-Entry Precision.',
+    lead:'Every transaction inside ABLE Heat Engineering posts balanced whole-paise entries with immutable audit history and instant ledger drill-down.',
+    cards:[
+      ['01 · Voucher Types','Eight Built-in Accounting Vouchers','Post Sales, Purchase, Receipt, Payment, Contra, Journal, Credit Note, and Debit Note vouchers with automatic party registration and Indian Rupee amount-in-words validation.'],
+      ['02 · Chart of Accounts','18 Industry Templates + 28 Base Accounts','Start with Manufacturing, Contracting, Trading, Retail, Services, or General company packs, add custom accounts, and rename or deactivate non-system accounts safely.'],
+      ['03 · Recurring & Accruals','Automated Schedules & Reversals','Configure Monthly, Quarterly, or Yearly recurring journals and auto-reversing entries that post automatically when due, while reversed entries leave a clear audit trail.'],
+      ['04 · Banking & Parties','Ageing Buckets & Statement Matching','Track Receivables and Payables across Not due, 1–30, 31–60, 61–90, and Over 90 day buckets with FIFO settlement, CSV/OFX bank imports, ±7-day auto-match, and keyword rules.']
+    ]
+  },
+  compliance:{
+    kicker:'02 · Indian Tax Compliance',
+    title:'Automated GST Splits,',
+    accent:'TDS & GSTR-2B.',
+    lead:'Designed around Indian statutory workflows so place-of-supply taxes, TDS thresholds, and portal reconciliations stay aligned with your books.',
+    cards:[
+      ['01 · GST Place of Supply','CGST + SGST vs. IGST Split','Intra-state invoices split evenly into CGST and SGST, while inter-state supplies route to IGST across 0%, 5%, 18%, and 40% rates with 15-character GSTIN and state checks.'],
+      ['02 · GSTR-1 & GSTR-3B','Live Working Papers','Review Output Tax, Input Tax Credit, Net GST Payable, and itemized GSTR-1 sales invoice tables generated directly from posted sales vouchers.'],
+      ['03 · GSTR-2B Matching','Portal JSON Reconciliation','Upload GSTR-2B JSON files from the GST portal to compare against purchase vouchers by supplier GSTIN and invoice number—flagging matched, mismatched, extra, or missing credits.'],
+      ['04 · TDS Sections & Calendar','194C, 194J, 194I & 194H Tracking','Purchase vouchers deduct TDS automatically when single or aggregate financial-year thresholds are crossed, paired with challan payment logging and monthly statutory due-date reminders.']
+    ]
+  },
+  reports:{
+    kicker:'03 · Financial Statements',
+    title:'Live Statements &',
+    accent:'Audit-Ready Exports.',
+    lead:'Filter any financial period—this month, quarter, financial year, or custom date range—and inspect balances straight from posted ledger lines.',
+    cards:[
+      ['01 · Trial Balance & Day Book','Instant Ledger Drill-Down','Click any Dashboard metric card to open its running-balance Account Ledger, or review all postings chronologically in the Day Book.'],
+      ['02 · Profit & Loss and Balance Sheet','Real-Time Balance Verification','Track Income, Expenses, Gross and Net Margin, Assets, Liabilities, Equity, and Current Period Profit with automatic Balance Sheet verification.'],
+      ['03 · Cash Flow & Schedule III','Structured Statutory Grouping','Generate indirect Operating, Investing, and Financing Cash Flow statements alongside Companies Act Schedule III line groupings for your Chartered Accountant.'],
+      ['04 · Excel & Print PDF','Zero-Friction Exports','Export any report, ageing grid, GST working paper, or complete books directly to multi-sheet Excel (.xlsx), UTF-8 CSV, or print-ready PDF.']
+    ]
+  },
+  security:{
+    kicker:'04 · Controls & Migration',
+    title:'Role Permissions,',
+    accent:'Period Locks & Tally XML.',
+    lead:'Maintain clean internal controls across your finance team while keeping full ownership of your accounting records locally in your browser.',
+    cards:[
+      ['01 · Five Scoped Roles','Owner, Admin, Bookkeeper, Accountant, Viewer','Control who can post vouchers, manage accounts, invite team members, lock accounting periods, or view read-only statements.'],
+      ['02 · TOTP MFA & Period Locks','Authenticator Protection & Cutoff Dates','Enable WebCrypto HMAC-SHA1 6-digit authenticator-app MFA per user and enforce period lock dates that prevent back-dated entries or imports.'],
+      ['03 · Append-Only Audit Log','Full Before/After Traceability','Every signup, invite, voucher post, reversal, account edit, import, MFA activation, and settings update is stamped with actor, timestamp, and before/after values.'],
+      ['04 · Tally XML, Excel & JSON','Idempotent Imports & Backups','Import Tally XML vouchers and opening balances, Excel workbooks, or CSV files with duplicate-file hash protection, one-click batch undo, and full JSON backups.']
+    ]
+  }
+};
+
+function pgAuth(){
+  const lp=ui.landingPage||'home';
+  const mode=ui.auth||'login',su=mode==='signup',pa=mode==='platform',t=v('tp')||'General company',ab=v('ab'),an=v('an'),ae=v('ae'),ap=v('ap');
+  const previewAcc=B.tplAccounts(t).filter(a=>!a.sys&&a.code>='1600').map(a=>a.name).join(', ')||'common base only (28 accounts)';
+  const sub=LANDING_PAGES[lp];
+  const needsPaSetup=pa&&!B.hasPlatformAdmin();
+
+  const mainContent=sub?`
+      <section class="landing-subpage">
+        <div class="landing-subhead">
+          <div>
+            <div class="hero-kicker">${sub.kicker}</div>
+            <h1 class="hero-title">${sub.title} <span class="hero-accent">${sub.accent}</span></h1>
+            <p class="hero-lead">${sub.lead}</p>
+          </div>
+          <div class="row" style="margin:0">
+            <button type="button" class="o" onclick="goLanding('home','login')">Back to sign in</button>
+            <button type="button" onclick="goLanding('home','signup');setTimeout(()=>$('#ab')?.focus(),40)">Create business</button>
+          </div>
+        </div>
+        <div class="landing-subgrid">
+          ${sub.cards.map(([idx,head,desc])=>`
+            <article class="feature-block">
+              <div class="feature-index">${idx}</div>
+              <h3>${head}</h3>
+              <p>${desc}</p>
+            </article>
+          `).join('')}
+        </div>
+      </section>
+  `:`
+      <section class="hero-split">
+        <div class="hero-copy ${ui.heroAnimated?'':'hero-anim'}">
+          <div>
+            <div class="hero-kicker">Accounting &amp; GST Workspace</div>
+            <h1 class="hero-title">Structured double-entry books for <span class="hero-accent">Indian operations.</span></h1>
+            <p class="hero-lead">ABLE Heat Engineering brings GST invoicing, TDS deductions, bank statement matching, GSTR-2B reconciliation, and Schedule III financial statements into one browser-resident ledger.</p>
+          </div>
+          <div class="hero-points">
+            <div class="hero-point">
+              <h4>GST &amp; Place of Supply</h4>
+              <p>Automatic CGST + SGST intra-state or IGST inter-state splits with GSTIN state validation.</p>
+            </div>
+            <div class="hero-point">
+              <h4>TDS &amp; GSTR-2B</h4>
+              <p>Section 194C, 194J, 194I, and 194H threshold tracking alongside JSON GSTR-2B matching.</p>
+            </div>
+            <div class="hero-point">
+              <h4>Audit-Safe Ledger</h4>
+              <p>Balanced paise-exact postings, immutable reversals, period locks, and append-only audit logs.</p>
+            </div>
+          </div>
+        </div>
+        <div class="auth-panel">
+          <div class="auth-panel-head">
+            <h2>${pa?(needsPaSetup?'Initialize Platform Admin':'Platform Admin Console'):su?'Create business workspace':'Sign in to workspace'}</h2>
+            <p>${pa?'Manage tenants, plans, and global industry templates separately from company books.':su?'Configure your chart of accounts and owner credentials.':'Access your role-scoped workspace, ledgers, and reports.'}</p>
+          </div>
+          <div class="segmented" role="tablist">
+            <button type="button" class="${mode==='login'?'active':''}" onclick="ui.auth='login';ui.msg=null;render()">Sign in</button>
+            <button type="button" class="${mode==='signup'?'active':''}" onclick="ui.auth='signup';ui.msg=null;render()">Create business</button>
+          </div>
+          ${msgBox()}
+          <form class="f" style="grid-template-columns:1fr" onsubmit="event.preventDefault();doAuth()">
+            ${su?`<label>Business name<input id="ab" value="${esc(ab)}" placeholder="ABLE Heat Engineering" required></label><label>Your name<input id="an" value="${esc(an)}" placeholder="Director / Owner"></label>`:''}
+            ${needsPaSetup?`<label>Platform Admin name<input id="an" value="${esc(an)}" placeholder="Platform Administrator"></label>`:''}
+            <label>Email<input id="ae" type="email" value="${esc(ae)}" required></label>
+            <label>Password${(su||needsPaSetup)?' (min. 8 characters)':''}<input id="ap" type="password" value="${esc(ap)}" required></label>
+            ${(su||needsPaSetup)?'':'<label>Authenticator code (only if MFA is on)<input id="ac" inputmode="numeric" placeholder="6-digit code"></label>'}
+            ${su?`<label>Chart of accounts template<select id="tp" onchange="render()">${opts(B.tpls().map(x=>[x,x]),t)}</select></label><div class="m" style="font-size:12px">Template accounts: ${esc(previewAcc)}</div>`:''}
+            <button type="submit">${pa?(needsPaSetup?'Create Platform Admin':'Sign in to Platform Console'):su?'Create business':'Sign in'}</button>
+          </form>
+          <div class="row" style="justify-content:space-between;margin-top:4px">
+            <button type="button" class="o s" onclick="ui.auth='${pa?'login':'platform'}';ui.msg=null;render()">${pa?'Back to business sign in':'Platform Admin Console'}</button>
+          </div>
+        </div>
+      </section>
+  `;
+
+  return`
+    <header class="landing-header">
+      <div class="landing-header-inner">
+        <a href="#home" class="brand-wordmark" onclick="event.preventDefault();goLanding('home')">ABLE Heat Engineering</a>
+        <nav class="landing-nav" aria-label="Overview">
+          <a href="#capabilities" class="${lp==='capabilities'?'on':''}" onclick="event.preventDefault();goLanding('capabilities')">Capabilities</a>
+          <a href="#compliance" class="${lp==='compliance'?'on':''}" onclick="event.preventDefault();goLanding('compliance')">Compliance</a>
+          <a href="#reports" class="${lp==='reports'?'on':''}" onclick="event.preventDefault();goLanding('reports')">Reports</a>
+          <a href="#security" class="${lp==='security'?'on':''}" onclick="event.preventDefault();goLanding('security')">Security</a>
+        </nav>
+        <button type="button" onclick="goLanding('home','signup');setTimeout(()=>$('#ab')?.focus(),40)">Create business</button>
+      </div>
+    </header>
+    <main class="landing-main" id="top">
+      ${mainContent}
+    </main>
+    <footer class="landing-footer">
+      <div class="landing-footer-inner">
+        <span>ABLE Heat Engineering · Indian GST Accounting &amp; Bookkeeping</span>
+        <span>All ledger data persists locally in this browser.</span>
+      </div>
+    </footer>
+  `;
+}
+
+function doAuth(){act(async()=>{
+  ui.msg=null;
+  let res;
+  if(ui.auth==='signup')res=await B.signup({biz:v('ab'),name:v('an'),email:v('ae'),pw:v('ap'),tpl:v('tp')});
+  else if(ui.auth==='platform'&&!B.hasPlatformAdmin())res=await B.platformSignup({name:v('an'),email:v('ae'),pw:v('ap')});
+  else res=await B.login(v('ae'),v('ap'),v('ac'));
+  ui.openGroups={};
+  ui.arg=null;
+  ui.page=ROLE_HOME[res.role]||'dash';
+  render();
+})}
+
+function due(){const n=new Date(),o=[];[['GSTR-1',11],['TDS payment',7],['GSTR-3B',20]].forEach(([t,dd])=>{let d=new Date(n.getFullYear(),n.getMonth(),dd);if(d<new Date(n.getFullYear(),n.getMonth(),n.getDate()))d=new Date(n.getFullYear(),n.getMonth()+1,dd);o.push([t,new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)])});return o.sort((a,b)=>a[1]<b[1]?-1:1)}
+
+function pgDash(){
+  const r=B.role(),isOwner=r==='OWNER',R_=prange(),s=B.summary(R_[0],R_[1]),d=B.d(),cfg=d.set.alerts||{cashMin:0,overdueDays:30,weeklySummary:false};
+  const card=(t,x,c,sub)=>`<div class="card click" onclick="go('led','${c}')"><div class="t">${t}</div><div class="big">${typeof x=='number'?inr(x):x}</div>${sub?`<div class="m" style="font-size:12px;margin-top:6px">${sub}</div>`:''}</div>`;
+  const debtors=B.ageing('R').filter(x=>x.tot>0).sort((a,b)=>b.tot-a.tot).slice(0,5);
+  const creditors=B.ageing('P').filter(x=>x.tot>0).sort((a,b)=>b.tot-a.tot).slice(0,5);
+  return`
+    <div class="top">
+      <div>
+        <h1>${isOwner?'Owner Dashboard':'Business Admin Dashboard'}</h1>
+        <div class="m">${isOwner?'Financial health, margins, compliance posture, and team activity.':'Operational oversight, team management, configuration, and books.'} Click any metric card to inspect its ledger.</div>
+      </div>
+      ${psel()}
+    </div>
+    <div class="grid">
+      ${card('Cash &amp; bank',s.cash,'1010',s.bankUnrec?`Unreconciled bank: ${inr(s.bankUnrec)}`:'')}
+      ${card('Income',s.inc,'4000')}
+      ${card('Expenses',s.exp,'')}
+      ${card('Net profit',s.profit,'')}
+      ${card('Receivables',s.rec,'1100')}
+      ${card('Payables',s.pay,'2000')}
+      ${card('GST net payable',s.gst,'2110')}
+      <div class="card"><div class="t">Margins &amp; current ratio</div><div class="big">${pct(s.gm)} / ${pct(s.nm)}</div><div class="m" style="font-size:12px;margin-top:6px">Current ratio: ${s.currRatio!=null?s.currRatio.toFixed(2)+'x':'—'}</div></div>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+      <div class="card">
+        <h3>Top debtors</h3>
+        ${tbl('top_debtors',['Customer','Outstanding'],debtors.map(x=>[x.name,Pp(x.tot)]),[1])}
+      </div>
+      <div class="card">
+        <h3>Top creditors</h3>
+        ${tbl('top_creditors',['Vendor','Outstanding'],creditors.map(x=>[x.name,Pp(x.tot)]),[1])}
+      </div>
+    </div>
+    ${isOwner?`
+    <div class="card">
+      <h3>Owner alert thresholds &amp; weekly digest</h3>
+      <div class="f">
+        <label>Low cash alert below (₹)<input id="al-cash" type="number" min="0" value="${esc(cfg.cashMin??0)}"></label>
+        <label>Overdue reminder threshold (days)<input id="al-days" type="number" min="1" value="${esc(cfg.overdueDays??30)}"></label>
+        <label>Weekly owner summary<select id="al-wk">${opts([['1','Enabled'],['0','Disabled']],cfg.weeklySummary?'1':'0')}</select></label>
+        <button type="button" onclick="act(()=>{B.saveAlerts({cashMin:v('al-cash'),overdueDays:v('al-days'),weeklySummary:v('al-wk')==='1'});notify('Alert preferences saved',1)})">Save alerts</button>
+      </div>
+    </div>`:''}
+    <div class="card">
+      <h3>Recent activity</h3>
+      ${tbl('recent_activity',['No.','Date','Type','Narration','Amount'],d.entries.slice(-8).reverse().map(e=>[e.no,fd(e.date),VT[e.type]||e.type,e.narr||e.party||'',Pp(e.total)]),[4])}
+    </div>
+  `;
+}
+
+function pgBookkeeperDash(){
+  const d=B.d(),ds=B.dailySummary(today()),recent=d.entries.filter(e=>!e.revOf).slice(-10).reverse();
+  const kpi=(t,val,pg,sub)=>`<div class="card ${pg?'click':''}" ${pg?`onclick="go('${pg}')"`:''}><div class="t">${t}</div><div class="big">${val}</div>${sub?`<div class="m" style="font-size:12px;margin-top:6px">${sub}</div>`:''}</div>`;
+  return`
+    <div class="top">
+      <div>
+        <h1>Bookkeeper Daily Workspace</h1>
+        <div class="m">Daily transaction entry, drafts, expenses, bank matching, and ledger lookup for ${fd(ds.day)}.</div>
+      </div>
+    </div>
+    <div class="grid">
+      ${kpi("Today's Entries",ds.todayCount,'hist',`Sales: ${inr(ds.sales)}`)}
+      ${kpi('Draft / Pending Entries',ds.draftCount,'drafts','Ready to review or post')}
+      ${kpi('Expenses Recorded',inr(ds.expenses),'exp',`Purchases today: ${inr(ds.purchases)}`)}
+      ${kpi('Completed / Posted Entries',ds.postedCount,'hist',`Receipts: ${inr(ds.receipts)} · Payments: ${inr(ds.payments)}`)}
+    </div>
+    <div class="card">
+      <h3>Quick actions</h3>
+      <div class="row">
+        <button type="button" onclick="go('vou',{type:'SALES'})">New Sales Invoice</button>
+        <button type="button" onclick="go('vou',{type:'PURCHASE'})">New Purchase Bill</button>
+        <button type="button" class="o" onclick="go('vou',{type:'RECEIPT'})">Record Receipt</button>
+        <button type="button" class="o" onclick="go('vou',{type:'PAYMENT'})">Record Payment</button>
+        <button type="button" class="o" onclick="go('exp')">Record Expense</button>
+        <button type="button" class="o" onclick="go('vou',{type:'CONTRA'})">Contra Entry</button>
+        <button type="button" class="o" onclick="go('vou',{type:'JOURNAL'})">Journal Entry</button>
+        <button type="button" class="o" onclick="go('vou',{type:'CREDIT_NOTE'})">Credit Note</button>
+        <button type="button" class="o" onclick="go('vou',{type:'DEBIT_NOTE'})">Debit Note</button>
+        <button type="button" class="o" onclick="go('bank')">Bank Reconciliation</button>
+        <button type="button" class="o" onclick="go('io')">Import Data</button>
+        <button type="button" class="o" onclick="go('par')">Customers &amp; Vendors</button>
+        <button type="button" class="o" onclick="go('drafts')">View Drafts (${ds.draftCount})</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Latest posted entries</h3>
+      ${tbl('bookkeeper_entries',['No.','Date','Type','Party','Narration','Amount','Status'],recent.map(e=>[e.no,fd(e.date),VT[e.type]||e.type,e.party||'',e.narr||'',Pp(e.total),e.revBy?'Reversed':'Posted']),[5])}
+    </div>
+  `;
+}
+
+function pgCaDash(){
+  const R_=prange(),s=B.summary(R_[0],R_[1]),d=B.d();
+  const unrec=(d.bank||[]).filter(x=>!x.m).length,drafts=(d.drafts||[]).length;
+  const card=(t,x,pg,arg)=>`<div class="card click" onclick="go('${pg}','${arg||''}')"><div class="t">${t}</div><div class="big">${typeof x=='number'?inr(x):x}</div></div>`;
+  return`
+    <div class="top">
+      <div>
+        <h1>Accounting Review Workspace</h1>
+        <div class="m">Accountant &amp; CA books review, financial statements, GST/TDS working papers, reconciliation, and period locks.</div>
+      </div>
+      ${psel()}
+    </div>
+    <div class="grid">
+      ${card('Cash &amp; bank',s.cash,'led','1010')}
+      ${card('Net profit',s.profit,'pl')}
+      ${card('Receivables',s.rec,'par')}
+      ${card('Payables',s.pay,'par')}
+      ${card('GST net payable',s.gst,'gst')}
+      ${card('Pending drafts',String(drafts),'drafts')}
+      ${card('Unreconciled bank lines',String(unrec),'bank')}
+      <div class="card click" onclick="go('lock')"><div class="t">Period lock</div><div class="big">${d.set.lock?fd(d.set.lock):'Unlocked'}</div></div>
+    </div>
+    <div class="card">
+      <h3>Review &amp; compliance shortcuts</h3>
+      <div class="row">
+        <button type="button" onclick="go('tb')">Trial Balance</button>
+        <button type="button" class="o" onclick="go('pl')">Profit &amp; Loss</button>
+        <button type="button" class="o" onclick="go('bs')">Balance Sheet</button>
+        <button type="button" class="o" onclick="go('cf')">Cash Flow &amp; Schedule III</button>
+        <button type="button" class="o" onclick="go('gst')">GST &amp; GSTR-1/3B</button>
+        <button type="button" class="o" onclick="go('tds')">TDS &amp; GSTR-2B</button>
+        <button type="button" class="o" onclick="go('lock')">Period lock &amp; tax rules</button>
+        <button type="button" class="o" onclick="go('coa')">Chart of accounts</button>
+        <button type="button" class="o" onclick="go('io')">Exports &amp; imports</button>
+      </div>
+    </div>
+  `;
+}
+
+function pgViewerDash(){
+  const R_=prange(),s=B.summary(R_[0],R_[1]),card=(t,x,pg,arg)=>`<div class="card click" onclick="go('${pg}','${arg||''}')"><div class="t">${t}</div><div class="big">${typeof x=='number'?inr(x):x}</div></div>`;
+  return`
+    <div class="top">
+      <div>
+        <h1>Reports Dashboard</h1>
+        <div class="m">Read-only financial summary and statements. Select any card or statement below to view or export.</div>
+      </div>
+      ${psel()}
+    </div>
+    <div class="grid">
+      ${card('Cash &amp; bank',s.cash,'led','1010')}
+      ${card('Income',s.inc,'pl')}
+      ${card('Expenses',s.exp,'pl')}
+      ${card('Net profit',s.profit,'pl')}
+      ${card('Receivables',s.rec,'ar')}
+      ${card('Payables',s.pay,'ap')}
+      ${card('GST net payable',s.gst,'taxrep')}
+      <div class="card"><div class="t">Gross / net margin</div><div class="big">${pct(s.gm)} / ${pct(s.nm)}</div></div>
+    </div>
+    <div class="card">
+      <h3>Read-only statements &amp; reports</h3>
+      <div class="row">
+        <button type="button" onclick="go('pl')">Profit &amp; Loss</button>
+        <button type="button" class="o" onclick="go('bs')">Balance Sheet</button>
+        <button type="button" class="o" onclick="go('tb')">Trial Balance</button>
+        <button type="button" class="o" onclick="go('cf')">Cash Flow</button>
+        <button type="button" class="o" onclick="go('led','1010')">General Ledger</button>
+        <button type="button" class="o" onclick="go('daybook')">Day Book</button>
+        <button type="button" class="o" onclick="go('ar')">Receivables Ageing</button>
+        <button type="button" class="o" onclick="go('ap')">Payables Ageing</button>
+        <button type="button" class="o" onclick="go('taxrep')">Tax Report</button>
+      </div>
+    </div>
+  `;
+}
+
+function pgCoa(){
+  const d=B.d(),w=B.can('write'),bk=B.can('books');
+  return`
+    <div class="top">
+      <div>
+        <h1>Chart of accounts</h1>
+        <div class="m">Template: ${esc(d.set.tpl)}. System accounts are locked; accounts with postings can be renamed or deactivated, never deleted.</div>
+      </div>
+    </div>
+    ${w?`<div class="card"><h3>Add account</h3><div class="f"><label>Code<input id="nc" placeholder="e.g. 6100"></label><label>Name<input id="nn" placeholder="Account name"></label><label>Type<select id="nt">${opts(Object.entries(TY))}</select></label><button type="button" onclick="act(()=>{B.addAcct({code:v('nc'),name:v('nn'),type:v('nt')});render()})">Add account</button></div></div>`:''}
+    ${bk?`<div class="card"><h3>Private COA templates</h3><div class="f"><label>Save current custom accounts as template<input id="ptn" placeholder="e.g. Heat Engineering Standard"></label><button type="button" class="o" onclick="act(()=>{B.savePrivateTpl(v('ptn'));notify('Private template saved',1)})">Save private template</button></div>${(d.privateTpls||[]).length?`<div class="m" style="margin-top:8px">Saved: ${d.privateTpls.map(t=>esc(t.name)).join(', ')}</div>`:''}</div>`:''}
+    <div class="card">${tbl('chart_of_accounts',['Code','Name','Type','Status','Actions'],d.acc.map(a=>[a.code,a.name,TY[a.type],a.sys?'System (locked)':a.on?'Active':'Inactive',{html:w&&!a.sys?`<button type="button" class="o s" onclick="askPrompt('New name',${JSON.stringify(a.name).replace(/"/g,'&quot;')},n=>{B.renameAcct('${a.code}',n);render()})">Rename</button> <button type="button" class="o s" onclick="act(()=>{B.toggleAcct('${a.code}');render()})">${a.on?'Deactivate':'Activate'}</button>`:''}]))}</div>
+  `;
+}
+
+function pgVou(){
+  const d=B.d(),w=B.can('write'),st=d.set.state,rates=(d.set.gstRates||[0,5,18,40]).map(r=>[r,r+'%']),tdsMap=d.set.tdsCfg||TDS;
+  const arg=ui.arg&&typeof ui.arg==='object'?ui.arg:{};
+  const dr=arg.draftId?(d.drafts||[]).find(x=>x.id===arg.draftId):null;
+  const vtVal=(dr&&dr.type)||arg.type||'SALES';
+  return`
+    <div class="top">
+      <div>
+        <h1>Vouchers &amp; journals</h1>
+        <div class="m">Each voucher posts a balanced entry. GST splits by place of supply: CGST + SGST inside ${esc((STATES.find(s=>s[0]==st)||[])[1]||st)}, IGST outside.</div>
+      </div>
+    </div>
+    ${w?`<div class="card"><h3>${dr?'Edit draft voucher':'Record voucher'}</h3><div class="f">
+      <label>Voucher type<select id="vt" onchange="vt()">${opts(Object.entries(VT),vtVal)}</select></label>
+      <label>Date<input id="vd" type="date" value="${esc((dr&&dr.date)||today())}"></label>
+      <label class="g1 g2">Party name<input id="vp" value="${esc(dr?.party||'')}"></label>
+      <label class="g1">Party GSTIN<input id="vg" value="${esc(dr?.gstin||'')}" placeholder="33ABCDE1234F1Z5"></label>
+      <label class="g1">Place of supply<select id="vs">${opts(STATES.map(s=>[s[0],s[0]+' '+s[1]]),(dr&&dr.pos)||st)}</select></label>
+      <label>Amount (₹, taxable value)<input id="va" inputmode="decimal" value="${esc(dr?.amt||'')}" oninput="$('#vw').textContent=Number(this.value)>0?words(Math.round(this.value*100)):''"><small id="vw" class="m">${dr&&Number(dr.amt)>0?words(Math.round(Number(dr.amt)*100)):''}</small></label>
+      <label class="g1">GST rate<select id="vr">${opts(rates,dr?.rate??18)}</select></label>
+      <label class="g2">Bank / cash account<select id="vb">${accOpts((dr&&dr.acct)||'1010',a=>['1000','1010'].includes(a.code)||(a.type=='A'&&a.code>='1600'))}</select></label>
+      <label class="g3">Debit account<select id="vdr">${accOpts((dr&&dr.dr)||'1010')}</select></label>
+      <label class="g3">Credit account<select id="vcr">${accOpts((dr&&dr.cr)||'3000')}</select></label>
+      <label class="g1">Invoice no.<input id="vin" value="${esc(dr?.inv||'')}"></label>
+      <label class="g1">Due date<input id="vdue" type="date" value="${esc(dr?.due||'')}"></label>
+      <label class="g1">TDS section (purchase)<select id="vtd">${opts([['','None'],...Object.entries(tdsMap).map(([k,x])=>[k,k+' '+x[0]+' '+x[1]+'%'])],dr?.tds||'')}</select></label>
+      <label class="g1">HSN / SAC (optional)<input id="vhsn" value="${esc(dr?.hsn||'')}"></label>
+      <label class="g1">e-Invoice IRN (optional)<input id="virn" value="${esc(dr?.irn||'')}"></label>
+      <label class="g1">e-Way Bill (optional)<input id="veway" value="${esc(dr?.eway||'')}"></label>
+      <label class="g3">Auto-reverse on<input id="vrv" type="date" value="${esc(dr?.rev||'')}"></label>
+      <label>Attachment / ref note<input id="vatt" value="${esc(dr?.att||'')}" placeholder="Bill scan / PO ref"></label>
+      <label>Narration<input id="vn" value="${esc(dr?.narr||'')}"></label>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button type="button" onclick="act(()=>{B.voucher({type:v('vt'),date:v('vd'),party:v('vp'),gstin:v('vg').toUpperCase(),pos:v('vs'),amt:v('va'),rate:+v('vr'),acct:v('vb'),dr:v('vdr'),cr:v('vcr'),narr:v('vn'),rev:v('vrv'),due:v('vdue'),inv:v('vin'),tds:v('vtd'),hsn:v('vhsn'),irn:v('virn'),eway:v('veway'),att:v('vatt')});${dr?`B.deleteDraft('${dr.id}');`:''}ui.arg=null;notify('Voucher posted',1)})">Post voucher</button>
+      <button type="button" class="o" onclick="act(()=>{B.saveDraft({${dr?`id:'${dr.id}',`:''}kind:'VOUCHER',type:v('vt'),date:v('vd'),party:v('vp'),gstin:v('vg').toUpperCase(),pos:v('vs'),amt:v('va'),rate:+v('vr'),acct:v('vb'),dr:v('vdr'),cr:v('vcr'),narr:v('vn'),rev:v('vrv'),due:v('vdue'),inv:v('vin'),tds:v('vtd'),hsn:v('vhsn'),irn:v('virn'),eway:v('veway'),att:v('vatt')});ui.arg=null;notify('Saved to drafts',1)})">Save as draft</button>
+    </div></div>`:'<div class="card m">Your role has read-only access.</div>'}
+    ${recCard()}
+    <div class="card"><h3>Posted vouchers</h3>${tbl('vouchers',['No.','Date','Type','Party','Narration','Amount','Status','Actions'],[...d.entries].reverse().map(e=>[e.no,fd(e.date),VT[e.type]||e.type,e.party||'',e.narr||'',Pp(e.total),e.revBy?'Reversed':e.revOf?'Reversal':'Posted',{html:w&&!e.revBy&&!e.revOf?`<button type="button" class="o s" onclick="askConfirm('Reverse ${e.no}? Posted entries are never edited or deleted.',()=>{B.reverse('${e.id}');render()})">Reverse</button>`:''}]),[5])}</div>
+  `;
+}
+
+function vt(){const t=v('vt'),on={g1:['SALES','PURCHASE','CREDIT_NOTE','DEBIT_NOTE'].includes(t),g2:t=='RECEIPT'||t=='PAYMENT',g3:t=='CONTRA'||t=='JOURNAL'};document.querySelectorAll('label.g1,label.g2,label.g3').forEach(e=>e.classList.toggle('hide',![...e.classList].some(c=>on[c])))}
+
+function pgExp(){
+  const d=B.d(),w=B.can('write'),st=d.set.state,rates=(d.set.gstRates||[0,5,18,40]).map(r=>[r,r+'%']);
+  const arg=ui.arg&&typeof ui.arg==='object'?ui.arg:{};
+  const dr=arg.draftId?(d.drafts||[]).find(x=>x.id===arg.draftId):null;
+  const exEntries=d.entries.filter(e=>e.src==='expense').reverse();
+  const payOpts=[['','Vendor Bill (Credit / Trade Payables)'],...d.acc.filter(a=>a.on&&(['1000','1010'].includes(a.code)||(a.type==='A'&&a.code>='1600'))).map(a=>[a.code,'Paid now via '+a.code+' '+a.name])];
+  return`
+    <div class="top">
+      <div>
+        <h1>Expenses &amp; vendor bills</h1>
+        <div class="m">Record direct cash/bank expenses or vendor bills with input GST credit split by place of supply.</div>
+      </div>
+    </div>
+    ${w?`<div class="card"><h3>${dr?'Edit expense draft':'Record expense or vendor bill'}</h3><div class="f">
+      <label>Date<input id="ed" type="date" value="${esc(dr?.date||today())}"></label>
+      <label>Expense category<select id="ec">${accOpts(dr?.cat||'5900',a=>a.type==='E')}</select></label>
+      <label>Settlement mode<select id="epay">${opts(payOpts,dr?.payAcct||'')}</select></label>
+      <label>Vendor name<input id="ep" value="${esc(dr?.party||'')}"></label>
+      <label>Vendor GSTIN<input id="eg" value="${esc(dr?.gstin||'')}" placeholder="33ABCDE1234F1Z5"></label>
+      <label>Place of supply<select id="es">${opts(STATES.map(s=>[s[0],s[0]+' '+s[1]]),dr?.pos||st)}</select></label>
+      <label>Bill / Invoice no.<input id="einv" value="${esc(dr?.inv||'')}"></label>
+      <label>Due date (for bills)<input id="edue" type="date" value="${esc(dr?.due||'')}"></label>
+      <label>Taxable amount (₹)<input id="ea" inputmode="decimal" value="${esc(dr?.amt||'')}" oninput="$('#ew').textContent=Number(this.value)>0?words(Math.round(this.value*100)):''"><small id="ew" class="m">${dr&&Number(dr.amt)>0?words(Math.round(Number(dr.amt)*100)):''}</small></label>
+      <label>GST rate<select id="er">${opts(rates,dr?.rate??18)}</select></label>
+      <label>Receipt / bill attachment ref<input id="eatt" value="${esc(dr?.att||'')}" placeholder="Receipt filename or ref"></label>
+      <label>Narration<input id="en" value="${esc(dr?.narr||'')}"></label>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button type="button" onclick="act(()=>{B.expense({date:v('ed'),cat:v('ec'),payAcct:v('epay'),party:v('ep'),gstin:v('eg').toUpperCase(),pos:v('es'),inv:v('einv'),due:v('edue'),amt:v('ea'),rate:+v('er'),att:v('eatt'),narr:v('en')});${dr?`B.deleteDraft('${dr.id}');`:''}ui.arg=null;notify('Expense posted',1)})">Post expense</button>
+      <button type="button" class="o" onclick="act(()=>{B.saveDraft({${dr?`id:'${dr.id}',`:''}kind:'EXPENSE',date:v('ed'),cat:v('ec'),payAcct:v('epay'),party:v('ep'),gstin:v('eg').toUpperCase(),pos:v('es'),inv:v('einv'),due:v('edue'),amt:v('ea'),rate:+v('er'),att:v('eatt'),narr:v('en')});ui.arg=null;notify('Expense saved to drafts',1)})">Save as draft</button>
+    </div></div>`:''}
+    <div class="card"><h3>Posted expenses &amp; bills</h3>${tbl('expenses',['No.','Date','Vendor','Category','Narration','Amount','Status','Actions'],exEntries.map(e=>[e.no,fd(e.date),e.party||'Direct',acctName((e.meta&&e.meta.expCat)||''),e.narr||'',Pp(e.total),e.revBy?'Reversed':'Posted',{html:w&&!e.revBy&&!e.revOf?`<button type="button" class="o s" onclick="askConfirm('Reverse ${e.no}?',()=>{B.reverse('${e.id}');render()})">Reverse</button>`:''}]),[5])}</div>
+  `;
+}
+
+function pgDrafts(){
+  const d=B.d(),w=B.can('write'),dr=d.drafts||[];
+  return`
+    <div class="top">
+      <div>
+        <h1>Drafts &amp; pending entries</h1>
+        <div class="m">Unposted drafts do not affect balances or reports until posted.</div>
+      </div>
+    </div>
+    <div class="card">${tbl('drafts',['Kind','Type','Date','Party','Amount (₹)','Updated by','Actions'],dr.map(x=>[x.kind||'VOUCHER',x.kind==='EXPENSE'?acctName(x.cat):(VT[x.type]||x.type||''),fd(x.date||''),x.party||'',x.amt||'0',x.by||'',{html:w?`<button type="button" class="o s" onclick="go('${x.kind==='EXPENSE'?'exp':'vou'}',{draftId:'${x.id}'})">Edit</button> <button type="button" class="s" onclick="act(()=>{B.postDraft('${x.id}');notify('Draft posted to ledger',1)})">Post</button> <button type="button" class="o s" onclick="askConfirm('Delete this draft?',()=>{B.deleteDraft('${x.id}');render()})">Delete</button>`:''}]))}</div>
+  `;
+}
+
+function pgHist(){
+  const d=B.d(),w=B.can('write'),q=(ui.histQ||'').toLowerCase(),tf=ui.histT||'';
+  const rows=[...d.entries].reverse().filter(e=>(!tf||e.type===tf)&&(!q||`${e.no} ${e.party||''} ${e.narr||''} ${e.inv||''}`.toLowerCase().includes(q)));
+  return`
+    <div class="top">
+      <div>
+        <h1>Transaction history</h1>
+        <div class="m">Chronological register of posted vouchers and reversals.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="f">
+        <label>Search (no., party, narration)<input value="${esc(ui.histQ||'')}" oninput="ui.histQ=this.value;render()"></label>
+        <label>Voucher type<select onchange="ui.histT=this.value;render()"><option value="">All types</option>${opts(Object.entries(VT),tf)}</select></label>
+      </div>
+    </div>
+    <div class="card">${tbl('transaction_history',['No.','Date','Type','Party','Invoice','Narration','Amount','Status','Actions'],rows.map(e=>[e.no,fd(e.date),VT[e.type]||e.type,e.party||'',e.inv||'',e.narr||'',Pp(e.total),e.revBy?'Reversed':e.revOf?'Reversal':'Posted',{html:w&&!e.revBy&&!e.revOf?`<button type="button" class="o s" onclick="askConfirm('Reverse ${e.no}?',()=>{B.reverse('${e.id}');render()})">Reverse</button>`:''}]),[6])}</div>
+  `;
+}
+
+function pgLed(forceDaybook){
+  const d=B.d(),c=forceDaybook?'':(typeof ui.arg==='string'?ui.arg:''),a=c&&d.acc.find(x=>x.code==c);let rows=[],run=0;
+  if(a)d.entries.forEach(e=>e.lines.filter(l=>l.c==c).forEach(l=>{run+='AE'.includes(a.type)?l.dr-l.cr:l.cr-l.dr;rows.push([fd(e.date),e.no,e.narr||e.party||'',Pp(l.dr),Pp(l.cr),Pp(run)])}));
+  else d.entries.forEach(e=>e.lines.forEach(l=>rows.push([fd(e.date),e.no,(acctName(l.c))+(e.narr?' — '+e.narr:''),Pp(l.dr),Pp(l.cr)])));
+  return`
+    <div class="top">
+      <div>
+        <h1>${a?esc(a.name):'Day Book'}</h1>
+        <div class="m">${a?'Account ledger with running balance':'All postings in date order'}</div>
+      </div>
+      <label style="min-width:260px">View<select onchange="this.value?go('led',this.value):go('daybook')"><option value="">Day Book (all accounts)</option>${accOpts(c)}</select></label>
+    </div>
+    <div class="card">${tbl(a?'ledger_'+c:'day_book',a?['Date','Entry','Details','Debit','Credit','Balance']:['Date','Entry','Details','Debit','Credit'],rows,a?[3,4,5]:[3,4])}</div>
+  `;
+}
+
+const acctName=c=>(B.d().acc.find(a=>a.code==c)||{}).name||c;
+
+function pgRep(fixedType){
+  const role=B.role(),canS3=role!=='VIEWER';
+  const cur=fixedType||ui.rep||'tb';
+  const r=B.rep(ui.from,ui.to),acc=B.d().acc,m=r.m;let body='';
+  if(cur=='tb'){let td=0,tc=0;const rows=acc.map(a=>{const x=m[a.code]||{dr:0,cr:0},n=x.dr-x.cr;if(!n&&!x.dr)return null;td+=Math.max(n,0);tc+=Math.max(-n,0);return[a.code,a.name,Pp(Math.max(n,0)),Pp(Math.max(-n,0))]}).filter(Boolean);rows.push(['','Total',Pp(td),Pp(tc)]);body=tbl('trial_balance',['Code','Account','Debit','Credit'],rows,[2,3])}
+  if(cur=='pl'){const g=t=>acc.filter(a=>a.type==t).map(a=>[a.name,Pp(B.net(a,m))]).filter(x=>x[1].p);body=tbl('profit_and_loss',['Line','Amount'],[['Income',''],...g('I'),['Total income',Pp(r.inc)],['Expenses',''],...g('E'),['Total expenses',Pp(r.exp)],['Net profit',Pp(r.profit)]],[1])}
+  if(cur=='bs'){const g=t=>acc.filter(a=>a.type==t).map(a=>[a.name,Pp(B.net(a,m))]).filter(x=>x[1].p);body=tbl('balance_sheet',['Line','Amount'],[['Assets',''],...g('A'),['Total assets',Pp(r.A)],['Liabilities',''],...g('L'),['Equity',''],...g('Q'),['Current period profit',Pp(r.profit)],['Total liabilities and equity',Pp(r.L+r.Q+r.profit)]],[1])+(r.A==r.L+r.Q+r.profit?'<p class="ok" style="margin-top:12px">Balance sheet balances.</p>':'<p class="err" style="margin-top:12px">Does not balance.</p>')}
+  if(cur=='cf')body=cfRep(r,m,acc)+(fixedType==='cf'&&canS3?`<div style="margin-top:24px"><h3>Schedule III statements</h3>${s3Rep(r,m,acc)}</div>`:'');
+  if(cur=='s3')body=s3Rep(r,m,acc);
+  const titleMap={tb:'Trial Balance',pl:'Profit & Loss',bs:'Balance Sheet',cf:canS3&&fixedType==='cf'?'Cash Flow & Schedule III':'Cash Flow',s3:'Schedule III Statements'};
+  return`
+    <div class="top">
+      <div>
+        <h1>${fixedType?(titleMap[fixedType]||'Reports'):'Reports'}</h1>
+        <div class="m">Live financial statements from posted entries.${canS3?' Schedule III lines are mapped by account type and code; confirm mapping with your CA.':''}</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="f">
+        ${fixedType?'':`<label>Report<select onchange="ui.rep=this.value;render()">${opts([['tb','Trial Balance'],['pl','Profit and Loss'],['bs','Balance Sheet'],['cf','Cash Flow'],...(canS3?[['s3','Schedule III statements']]:[])],cur)}</select></label>`}
+        <label>From<input type="date" value="${ui.from}" onchange="ui.from=this.value;render()"></label>
+        <label>To<input type="date" value="${ui.to}" onchange="ui.to=this.value;render()"></label>
+      </div>
+    </div>
+    <div class="card">${body}</div>
+  `;
+}
+
+function pgAgeOnly(kind){
+  const ag=k=>B.ageing(k).sort((a,b)=>b.tot-a.tot).map(x=>[x.name,...x.b.map(Pp),Pp(x.tot)]),H=['Party','Not due','1-30 days','31-60 days','61-90 days','Over 90','Outstanding'],nc=[1,2,3,4,5,6];
+  const title=kind==='R'?'Receivables ageing':'Payables ageing';
+  return`
+    <div class="top"><div><h1>${title}</h1><div class="m">Read-only FIFO ageing summary across open customer or vendor invoices.</div></div></div>
+    <div class="card">${tbl(kind==='R'?'receivables_ageing':'payables_ageing',H,ag(kind),nc)}</div>
+  `;
+}
+
+function pgTaxRep(){
+  const d=B.d(),s=B.summary(),inv=d.entries.filter(e=>e.type=='SALES'&&e.meta),te=d.entries.filter(e=>e.meta&&e.meta.sec),t=B.bal()['2120']||{dr:0,cr:0};
+  return`
+    <div class="top"><div><h1>Tax report</h1><div class="m">Read-only GST and TDS summary generated from posted vouchers.</div></div></div>
+    <div class="grid">
+      <div class="card"><div class="t">Output GST</div><div class="big">${inr(s.out)}</div></div>
+      <div class="card"><div class="t">Input tax credit</div><div class="big">${inr(s.inp)}</div></div>
+      <div class="card"><div class="t">Net GST payable</div><div class="big">${inr(s.gst)}</div></div>
+      <div class="card"><div class="t">TDS payable</div><div class="big">${inr(t.cr-t.dr)}</div></div>
+    </div>
+    <div class="card"><h3>GSTR-1 sales invoices</h3>${tbl('gstr1_summary',['Invoice','Date','Party','GSTIN','Place of supply','Taxable','CGST','SGST','IGST'],inv.map(e=>[e.no,fd(e.date),e.party||'',e.gstin||'',e.pos,Pp(e.meta.tx),Pp(e.meta.c),Pp(e.meta.s),Pp(e.meta.i)]),[5,6,7,8])}</div>
+    <div class="card"><h3>TDS deductions</h3>${tbl('tds_summary',['Quarter','Date','Party','Section','Taxable','TDS'],te.map(e=>['Q'+(((+e.date.slice(5,7)+8)%12/3|0)+1),fd(e.date),e.party||'',e.meta.sec,Pp(e.meta.tx),Pp(e.meta.tds)]),[4,5])}</div>
+  `;
+}
+
+function pgGst(){
+  const d=B.d(),s=B.summary(),inv=d.entries.filter(e=>e.type=='SALES'&&e.meta);
+  return`
+    <div class="top">
+      <div>
+        <h1>GST &amp; compliance</h1>
+        <div class="m">Working papers from the ledger. Filing on the government portal is out of scope.</div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="t">Output tax</div><div class="big">${inr(s.out)}</div></div>
+      <div class="card"><div class="t">Input tax credit</div><div class="big">${inr(s.inp)}</div></div>
+      <div class="card"><div class="t">Net payable (GSTR-3B view)</div><div class="big">${inr(s.gst)}</div></div>
+    </div>
+    <div class="card">
+      <h3>GSTR-1 working paper: sales invoices</h3>
+      ${tbl('gstr1_working_paper',['Invoice','Date','Party','GSTIN','Place of supply','Taxable','CGST','SGST','IGST'],inv.map(e=>[e.no,fd(e.date),e.party||'',e.gstin||'',e.pos,Pp(e.meta.tx),Pp(e.meta.c),Pp(e.meta.s),Pp(e.meta.i)]),[5,6,7,8])}
+    </div>
+    <div class="card">
+      <h3>Compliance calendar</h3>
+      ${due().map(x=>`<div class="list-item"><span>${esc(x[0])}</span><span class="mono m">${fd(x[1])}</span></div>`).join('')}
+      <div class="m" style="margin-top:10px">Also: GSTR-9/9C by 31 December; TDS returns quarterly. Professional tax and Labour Welfare Fund dates must be confirmed with a Tamil Nadu CA.</div>
+    </div>
+  `;
+}
+
+const GS_SCRIPT=`const SECRET_KEY = ''; // Optional: set a passphrase matching your ABLE Heat Engineering app
+
+function doGet() {
+  return jsonOut({ ok: true, service: 'ABLE Heat Engineering — Google Sheets Connector' });
+}
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(15000)) {
+    return jsonOut({ ok: false, error: 'Spreadsheet is busy, try again.' });
+  }
+  try {
+    const data = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    if (SECRET_KEY && data.secret !== SECRET_KEY) {
+      return jsonOut({ ok: false, error: 'Invalid sync secret.' });
+    }
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    writeSheet_(ss, 'Summary', ['Metric', 'Value'], data.summary || []);
+    writeSheet_(ss, 'Entries', ['Entry No', 'Date', 'Type', 'Party', 'GSTIN', 'Place of Supply', 'Invoice No', 'Due Date', 'Account Code', 'Account Name', 'Debit (INR)', 'Credit (INR)', 'Narration', 'Status'], data.entries || []);
+    writeSheet_(ss, 'Accounts', ['Code', 'Name', 'Type', 'System', 'Status'], data.accounts || []);
+    writeSheet_(ss, 'GSTR-1', ['Invoice', 'Date', 'Party', 'GSTIN', 'Place of Supply', 'Taxable (INR)', 'CGST (INR)', 'SGST (INR)', 'IGST (INR)'], data.gstr1 || []);
+    writeSheet_(ss, 'TDS', ['Quarter', 'Date', 'Party', 'Section', 'Taxable (INR)', 'TDS (INR)'], data.tds || []);
+    writeSheet_(ss, 'Parties', ['Name', 'GSTIN', 'Type'], data.parties || []);
+    return jsonOut({ ok: true, entries: (data.entries || []).length, syncedAt: new Date().toISOString() });
+  } catch (err) {
+    return jsonOut({ ok: false, error: String(err && err.message ? err.message : err) });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function writeSheet_(ss, name, headers, rows) {
+  let sh = ss.getSheetByName(name);
+  if (!sh) sh = ss.insertSheet(name);
+  sh.clearContents();
+  const all = [headers].concat(rows);
+  sh.getRange(1, 1, all.length, headers.length).setValues(all);
+  sh.getRange(1, 1, 1, headers.length).setFontWeight('bold');
+  sh.setFrozenRows(1);
+}
+
+function jsonOut(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}`;
+
+function copyGsScript(){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(GS_SCRIPT).then(()=>notify('Apps Script code copied. In Google Sheets open Extensions → Apps Script, paste, and deploy as Web app.',1)).catch(()=>{ui.showGsCode=true;render()});
+  }else{ui.showGsCode=true;render()}
+}
+
+function pgIo(){
+  const p=ui.imp,s=B.set(),w=B.can('write');
+  return`
+    <div class="top">
+      <div>
+        <h1>Import &amp; Google Sheets sync</h1>
+        <div class="m">CSV with columns ref,date,account,debit,credit,narration. Accepts CSV, Excel (.xlsx/.xls) and Tally XML exports (ledger entries and opening balances; ledgers must already exist in your chart). Rows sharing a ref form one entry and must balance; accounts match by code, then name; the same file never posts twice.</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Import entries</h3>
+      <div class="row">
+        <input type="file" accept=".csv,.xlsx,.xls,.xml" id="fl" onchange="readF(this)" style="max-width:320px">
+        <button type="button" class="o" onclick="dl('import_template.csv',csv(['ref','date','account','debit','credit','narration'],[['OB-1','01-04-2026','1010','100000','','Opening balance'],['OB-1','01-04-2026','3000','','100000','Opening balance']]))">Download template</button>
+        <button type="button" class="o" onclick="act(()=>{B.importUndo();ui.imp=null;render()})">Undo last import</button>
+      </div>
+      ${p?`${p.dupe?'<p class="err">This file was already imported.</p>':''}${tbl('import_preview',['Ref','Date','Lines','Result'],p.groups.map(g=>[g.ref,fd(g.date||''),g.lines.length,g.errs.join('; ')||'Ready']))}<div class="row"><button type="button" onclick="act(()=>{const n=B.importConfirm(ui.txt);ui.imp=null;notify(n+' entries posted',1)})">Confirm import</button></div>`:''}
+    </div>
+    <div class="card">
+      <h3>Google Sheets live sync (Apps Script)</h3>
+      <p class="m" style="margin:0 0 14px">In your Google Sheet, open <strong>Extensions → Apps Script</strong>, paste the connector script, and deploy as a <strong>Web app</strong> (Execute as: Me, Who has access: Anyone). Paste the Web App URL below to push Summary, Entries, Accounts, GSTR-1, TDS, and Parties directly.</p>
+      <div class="f" style="margin-bottom:14px">
+        <label>Apps Script Web App URL<input id="gs-url" value="${esc(s.sheetUrl||'')}" placeholder="https://script.google.com/macros/s/.../exec"></label>
+        <label>Sync secret (optional)<input id="gs-sec" type="password" value="${esc(s.sheetSecret||'')}" placeholder="Matches SECRET_KEY"></label>
+        <label>Auto-sync on new post<select id="gs-auto">${opts([['0','Off (manual sync only)'],['1','On (push after each post)']],s.sheetAuto?'1':'0')}</select></label>
+      </div>
+      <div class="row">
+        <button type="button" class="o" ${w?'':'disabled'} onclick="act(()=>{B.saveSheet({url:v('gs-url'),secret:v('gs-sec'),auto:v('gs-auto')==='1'});notify('Google Sheet connection saved',1)})">Save connection</button>
+        <button type="button" ${w?'':'disabled'} onclick="act(()=>B.syncSheet(false))">Sync to Google Sheet now</button>
+        <button type="button" class="o" onclick="copyGsScript()">Copy Apps Script code</button>
+        <button type="button" class="o" onclick="ui.showGsCode=!ui.showGsCode;render()">${ui.showGsCode?'Hide code':'View code'}</button>
+      </div>
+      ${s.sheetLastSync?`<div class="m" style="font-size:12px;margin-top:8px">Last synced: <span class="mono">${new Date(s.sheetLastSync).toLocaleString('en-IN')}</span></div>`:''}
+      ${ui.showGsCode?`<pre class="mono" style="margin-top:14px;padding:14px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);overflow:auto;font-size:12px;line-height:1.5">${esc(GS_SCRIPT)}</pre>`:''}
+    </div>
+  `;
+}
+
+function readF(i){const f=i.files[0];if(!f)return;const n=f.name.toLowerCase();(/\.xlsx?$/.test(n)&&window.XLSX?f.arrayBuffer().then(b=>{const w=XLSX.read(b,{cellDates:true});return XLSX.utils.sheet_to_csv(w.Sheets[w.SheetNames[0]],{dateNF:'yyyy-mm-dd'})}):f.text().then(t=>/^\s*</.test(t)?tally(t):t)).then(t=>{ui.txt=t;act(()=>{ui.imp=B.preview(t);render()})})}
+function exAll(){const rows=[];B.d().entries.forEach(e=>e.lines.forEach(l=>rows.push([e.no,e.date,e.type,e.party||'',e.narr||'',l.c,acctName(l.c),l.dr/100,l.cr/100])));if(window.XLSX){try{const w=XLSX.utils.book_new();XLSX.utils.book_append_sheet(w,XLSX.utils.aoa_to_sheet([['Entry','Date','Type','Party','Narration','Code','Account','Debit','Credit'],...rows]),'Entries');XLSX.utils.book_append_sheet(w,XLSX.utils.aoa_to_sheet([['Code','Name','Type'],...B.d().acc.map(a=>[a.code,a.name,TY[a.type]])]),'Accounts');const out=XLSX.write(w,{bookType:'xlsx',type:'array'});dlBin('books_export.xlsx',new Uint8Array(out),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');notify('Exported books_export.xlsx',1);return}catch{}}dl('books_export.csv',csv(['Entry','Date','Type','Party','Narration','Code','Account','Debit','Credit'],rows));notify('Exported books_export.csv',1)}
+async function dlSiteZip(){const r=await fetch('/able-heat-engineering.zip');if(!r.ok)throw Error('Could not package website ZIP');const b=await r.arrayBuffer();dlBin('able-heat-engineering.zip',b,'application/zip');notify('Downloaded able-heat-engineering.zip',1)}
+
+function mfaCard(){
+  return`<div class="card">
+    <h3>Authenticator-app MFA</h3>
+    ${B.mfaState()?'<span class="ok">MFA is on for your account.</span>':ui.sec?`<p>Add this key to an authenticator app (time-based, 6 digits): <strong class="mono">${ui.sec}</strong></p><div class="f"><label>Code<input id="mc" inputmode="numeric"></label><button type="button" onclick="act(async()=>{await B.mfaOn(v('mc'));ui.sec=null;render()})">Confirm and turn on</button></div>`:'<button type="button" onclick="act(()=>{ui.sec=B.mfaStart();render()})">Set up MFA</button>'}
+  </div>`;
+}
+
+function pgUsr(){
+  const u=B.users(),roles=['ADMIN','BOOKKEEPER','ACCOUNTANT','VIEWER'];
+  return`
+    <div class="top"><div><h1>Users &amp; roles</h1><div class="m">Invite team members and scope each account strictly to its role permissions.</div></div></div>
+    <div class="card">
+      <h3>Invite user</h3>
+      <div class="f">
+        <label>Name<input id="un"></label>
+        <label>Email<input id="ue" type="email"></label>
+        <label>Temporary password<input id="up" type="password"></label>
+        <label>Role<select id="ur">${opts(roles.map(x=>[x,ROLE_LABELS[x]]))}</select></label>
+        <button type="button" onclick="act(async()=>{await B.invite({name:v('un'),email:v('ue'),pw:v('up'),role:v('ur')});notify('User invited',1)})">Invite user</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Team directory</h3>
+      ${tbl('users',['Name','Email','Role','Actions'],u.map(x=>[x.name,x.email,ROLE_LABELS[x.r]||x.r,{html:x.r==='OWNER'?'<span class="m">Owner</span>':`<select id="rs-${x.id}" style="width:auto;min-width:150px">${opts(roles.map(rk=>[rk,ROLE_LABELS[rk]]),x.r)}</select> <button type="button" class="o s" onclick="act(()=>{B.setUserRole('${x.id}',v('rs-${x.id}'));notify('Role updated',1)})">Update</button>`}]))}
+    </div>
+  `;
+}
+
+function pgSet(){
+  const s=B.set(),a=B.can('users'),isOwner=B.role()==='OWNER';
+  return`
+    <div class="top"><div><h1>Business settings</h1><div class="m">Manage legal profile, GSTIN registrations, accounting basis, period locks, and MFA.</div></div></div>
+    <div class="card">
+      <h3>Business profile &amp; registrations</h3>
+      <div class="f">
+        <label>Business name<input id="sn" value="${esc(s.name)}"></label>
+        <label>Home state<select id="ss">${opts(STATES.map(x=>[x[0],x[0]+' '+x[1]]),s.state)}</select></label>
+        <label>Primary GSTIN<input id="sg" value="${esc(s.gstin)}"></label>
+        <label>PAN<input id="sp" value="${esc(s.pan)}"></label>
+        <label>TAN (TDS)<input id="stan" value="${esc(s.tan||'')}" placeholder="CHEA12345B"></label>
+        <label>Accounting basis<select id="sbasis">${opts([['Accrual','Accrual'],['Cash','Cash']],s.basis||'Accrual')}</select></label>
+        <label>Additional GSTINs (comma-separated)<input id="sgstins" value="${esc((s.gstins||[]).join(', '))}" placeholder="27ABCDE1234F1Z5"></label>
+        <button type="button" ${a?'':'disabled'} onclick="act(()=>{B.saveSettings({name:v('sn'),state:v('ss'),gstin:v('sg').toUpperCase(),pan:v('sp').toUpperCase(),tan:v('stan').toUpperCase(),basis:v('sbasis'),gstins:v('sgstins').split(',').map(x=>x.trim().toUpperCase()).filter(Boolean)});notify('Business settings saved',1)})">Save settings</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Period lock</h3>
+      <div class="f">
+        <label>Lock all entries up to<input id="sl" type="date" value="${s.lock}"></label>
+        <button type="button" ${B.can('lock')?'':'disabled'} onclick="act(()=>{B.lock(v('sl'));notify('Period lock saved',1)})">Save lock</button>
+      </div>
+    </div>
+    ${mfaCard()}
+    <div class="card">
+      <h3>Related administration</h3>
+      <div class="row">
+        <button type="button" class="o" onclick="go('usr')">Users &amp; roles</button>
+        <button type="button" class="o" onclick="go('audit')">Audit log</button>
+        ${isOwner?'<button type="button" class="o" onclick="go(\'bill\')">Subscription &amp; billing</button>':''}
+      </div>
+    </div>
+    ${isOwner?`<div class="card">
+      <h3>Workspace data maintenance</h3>
+      <p class="m" style="margin:0 0 12px">Remove all posted vouchers, expenses, drafts, parties, and bank lines to keep a clean ledger.</p>
+      <div class="row">
+        <button type="button" class="o" onclick="askConfirm('Delete all transactions, drafts, parties, and bank lines for this business? Your Chart of Accounts and users remain.',()=>{B.clearRecords();notify('All transaction records cleared',1)})">Clear all transactions &amp; records</button>
+      </div>
+    </div>`:''}
+  `;
+}
+
+function pgLock(){
+  const s=B.set(),tdsMap=s.tdsCfg||TDS;
+  return`
+    <div class="top"><div><h1>Period lock &amp; tax rules</h1><div class="m">Lock closed accounting periods and configure active GST slabs and TDS thresholds.</div></div></div>
+    <div class="card">
+      <h3>Period lock</h3>
+      <div class="f">
+        <label>Lock all entries up to<input id="sl" type="date" value="${s.lock}"></label>
+        <button type="button" onclick="act(()=>{B.lock(v('sl'));notify('Period lock updated',1)})">Save lock</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>GST slab rates</h3>
+      <div class="f">
+        <label>Allowed GST rates (%, comma-separated)<input id="grates" value="${esc((s.gstRates||[0,5,18,40]).join(', '))}"></label>
+        <button type="button" onclick="act(()=>{const rs=v('grates').split(',').map(x=>Number(x.trim())).filter(n=>!isNaN(n)&&n>=0&&n<=100);if(!rs.length)throw Error('Enter at least one GST rate');B.saveTaxRules({gstRates:rs});notify('GST rates saved',1)})">Save GST rates</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>TDS section rates &amp; thresholds</h3>
+      ${tbl('tds_rules',['Section','Description','Rate (%)','Single Limit (₹)','Annual Limit (₹)'],Object.entries(tdsMap).map(([k,x])=>[k,x[0],x[1],x[2]/100,x[3]/100]),[2,3,4])}
+    </div>
+    ${mfaCard()}
+  `;
+}
+
+function pgBill(){
+  const b=B.set().billing||{plan:'',cycle:'Monthly',status:'Active',provider:''},plans=B.publicPlans();
+  return`
+    <div class="top"><div><h1>Subscription &amp; billing</h1><div class="m">Owner-only billing plan and renewal settings.</div></div></div>
+    <div class="grid">
+      <div class="card"><div class="t">Current plan</div><div class="big">${esc(b.plan||'Unassigned')}</div></div>
+      <div class="card"><div class="t">Billing cycle</div><div class="big">${esc(b.cycle||'Monthly')}</div></div>
+      <div class="card"><div class="t">Status</div><div class="big">${esc(b.status||'Active')}</div></div>
+    </div>
+    <div class="card">
+      <h3>Manage plan</h3>
+      <div class="f">
+        ${plans.length?`<label>Plan<select id="bplan">${opts([['','Select plan'],...plans.map(p=>[p.name,`${p.name} (₹${p.priceInr}/mo)`])],b.plan)}</select></label>`:`<label>Plan name<input id="bplan" value="${esc(b.plan||'')}" placeholder="Enter plan name"></label>`}
+        <label>Cycle<select id="bcyc">${opts([['Monthly','Monthly'],['Annual','Annual']],b.cycle||'Monthly')}</select></label>
+        <label>Payment gateway<input id="bprov" value="${esc(b.provider||'')}" placeholder="Optional"></label>
+        <button type="button" onclick="act(()=>{B.saveBilling({plan:v('bplan'),cycle:v('bcyc'),provider:v('bprov'),status:'Active'});notify('Subscription updated',1)})">Update plan</button>
+      </div>
+    </div>
+  `;
+}
+
+function pgAudit(){
+  const logs=[...B.auditLog()].reverse(),q=(ui.auditQ||'').toLowerCase();
+  const rows=logs.filter(x=>!q||`${x.by} ${x.a} ${x.e}`.toLowerCase().includes(q));
+  return`
+    <div class="top"><div><h1>Audit log (append-only)</h1><div class="m">Immutable history of accounting postings, role changes, period locks, and settings updates.</div></div></div>
+    <div class="card"><div class="f"><label>Filter by user, action, or item<input value="${esc(ui.auditQ||'')}" oninput="ui.auditQ=this.value;render()"></label></div></div>
+    <div class="card">${tbl('audit_log',['When','Who','Action','Item','Before','After'],rows.slice(0,120).map(x=>[new Date(x.at).toLocaleString('en-IN'),x.by,x.a,x.e,JSON.stringify(x.before??''),JSON.stringify(x.after??'')]))}</div>
+  `;
+}
+
+function pgPAdmin(){
+  const ov=B.platformOverview();
+  return`
+    <div class="top"><div><h1>Platform overview</h1><div class="m">Platform-level operations only. Tenant accounting books and financial entries remain strictly isolated.</div></div></div>
+    <div class="grid">
+      <div class="card click" onclick="go('ptenants')"><div class="t">Tenants</div><div class="big">${ov.tenants}</div></div>
+      <div class="card"><div class="t">Registered users</div><div class="big">${ov.users}</div></div>
+      <div class="card click" onclick="go('pplans')"><div class="t">Active plans</div><div class="big">${ov.plans}</div></div>
+      <div class="card click" onclick="go('ptpl')"><div class="t">Industry templates</div><div class="big">${ov.templates}</div></div>
+    </div>
+    ${mfaCard()}
+    <div class="card"><h3>Recent platform operations</h3>${tbl('platform_audit',['When','Actor','Action','Target','Details'],ov.audit.map(x=>[new Date(x.at).toLocaleString('en-IN'),x.by,x.a,x.e,JSON.stringify(x.after??'')]))}</div>
+  `;
+}
+
+function pgPTenants(){
+  const list=B.platformTenants();
+  return`
+    <div class="top"><div><h1>Tenants</h1><div class="m">Metadata registry only. Platform Admin cannot open or modify tenant financial ledgers.</div></div></div>
+    <div class="card">${tbl('platform_tenants',['Business','State','COA Template','Plan','Status','Users'],list.map(t=>[t.name,t.state,t.tpl,t.plan,t.status,t.members]),[5])}</div>
+  `;
+}
+
+function pgPPlans(){
+  const plans=B.platformPlans();
+  return`
+    <div class="top"><div><h1>Plans &amp; subscriptions</h1><div class="m">Define global subscription tiers offered to businesses.</div></div></div>
+    <div class="card">
+      <h3>Add or update plan</h3>
+      <div class="f">
+        <label>Plan name<input id="ppn" placeholder="Plan name"></label>
+        <label>Monthly price (₹)<input id="ppp" type="number" min="0" placeholder="0"></label>
+        <label>Max users<input id="ppm" type="number" min="1" placeholder="5"></label>
+        <button type="button" onclick="act(()=>{B.platformSavePlan({name:v('ppn'),priceInr:v('ppp'),maxUsers:v('ppm'),active:true});notify('Plan saved',1)})">Save plan</button>
+      </div>
+    </div>
+    <div class="card">${tbl('platform_plans',['Plan','Price (₹/mo)','Max Users','Status'],plans.map(p=>[p.name,p.priceInr,p.maxUsers,p.active?'Active':'Inactive']),[1,2])}</div>
+  `;
+}
+
+function pgPTpl(){
+  const tpls=B.platformTemplates();
+  return`
+    <div class="top"><div><h1>Industry COA templates</h1><div class="m">Manage standard industry account packs assigned during new business creation.</div></div></div>
+    <div class="card">
+      <h3>Add or update template</h3>
+      <div class="f">
+        <label>Template name<input id="ptname" placeholder="e.g. Logistics & Cold Storage"></label>
+        <label>Account spec (Name|Type;...)<input id="ptspec" placeholder="Fleet Assets|A;Fuel Expense|E;Freight Revenue|I"></label>
+        <button type="button" onclick="act(()=>{B.platformSaveTemplate(v('ptname'),v('ptspec'));notify('Industry template saved',1)})">Save template</button>
+      </div>
+    </div>
+    <div class="card">${tbl('platform_templates',['Template','Custom Accounts Spec'],Object.entries(tpls).map(([k,sp])=>[k,sp||'Common base only (28 accounts)']))}</div>
+  `;
+}
+
+function pgPSet(){
+  const s=B.platformSettings();
+  return`
+    <div class="top"><div><h1>Platform settings</h1><div class="m">Global deployment defaults and onboarding policy.</div></div></div>
+    <div class="card">
+      <div class="f">
+        <label>Deployment region<input id="psreg" value="${esc(s.region||'AWS Mumbai (ap-south-1)')}"></label>
+        <label>Allow new business signups<select id="pssig">${opts([['1','Allowed'],['0','Paused']],s.allowSignup!==false?'1':'0')}</select></label>
+        <label>Statutory retention guidance<input id="psret" value="${esc(s.retention||'')}"></label>
+        <button type="button" onclick="act(()=>{B.platformSaveSettings({region:v('psreg'),allowSignup:v('pssig')==='1',retention:v('psret')});notify('Platform settings saved',1)})">Save platform settings</button>
+      </div>
+    </div>
+  `;
+}
+
+function pgPAudit(){
+  const ov=B.platformOverview();
+  return`
+    <div class="top"><div><h1>Platform operations log</h1><div class="m">Platform-level administrative events only.</div></div></div>
+    <div class="card">${tbl('platform_operations',['When','Actor','Action','Target','Before','After'],ov.audit.map(x=>[new Date(x.at).toLocaleString('en-IN'),x.by,x.a,x.e,JSON.stringify(x.before??''),JSON.stringify(x.after??'')]))}</div>
+  `;
+}
+
+const W1='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' '),W2='_ _ twenty thirty forty fifty sixty seventy eighty ninety'.split(' '),w99=n=>n<20?W1[n]:W2[n/10|0]+(n%10?' '+W1[n%10]:''),w999=n=>(n>99?W1[n/100|0]+' hundred'+(n%100?' ':''):'')+(n%100?w99(n%100):'');
+function words(p){let r=Math.floor(p/100);const ps=p%100,o=[];for(const[d,t]of[[1e7,'crore'],[1e5,'lakh'],[1e3,'thousand']])if(r>=d){o.push(w999(Math.floor(r/d))+' '+t);r%=d}if(r||!o.length)o.push(r?w999(r):'zero');return'Rupees '+o.join(' ')+(ps?' and '+w99(ps)+' paise':'')+' only'}
+function prange(){const n=new Date(),y=n.getFullYear(),m=n.getMonth(),z=x=>String(x).padStart(2,'0'),e=(a,b)=>new Date(a,b+1,0).getDate(),p=ui.dp||'fy';if(p=='m')return[y+'-'+z(m+1)+'-01',y+'-'+z(m+1)+'-'+e(y,m)];if(p=='q'){const q=m-m%3;return[y+'-'+z(q+1)+'-01',y+'-'+z(q+3)+'-'+e(y,q+2)]}if(p=='c')return[ui.cf||'',ui.ct||''];const s=m>=3?y:y-1;return[s+'-04-01',(s+1)+'-03-31']}
+function psel(){return`<div class="f" style="min-width:260px"><label>Period<select onchange="ui.dp=this.value;render()">${opts([['m','This month'],['q','This quarter'],['fy','Financial year'],['c','Custom range']],ui.dp||'fy')}</select></label>${ui.dp=='c'?`<label>From<input type="date" value="${ui.cf||''}" onchange="ui.cf=this.value;render()"></label><label>To<input type="date" value="${ui.ct||''}" onchange="ui.ct=this.value;render()"></label>`:''}</div>`}
+function cfRep(r,m,acc){const n=c=>B.net(acc.find(a=>a.code==c)||{code:c,type:'A'},m),oA=acc.filter(a=>a.type=='A'&&!['1000','1010','1500','1510'].includes(a.code)).reduce((s,a)=>s+B.net(a,m),0),oL=acc.filter(a=>a.type=='L'&&a.code!='2200').reduce((s,a)=>s+B.net(a,m),0),op=r.profit-n('1510')-oA+oL,inv=-n('1500'),fin=n('2200')+r.Q;return tbl('cash_flow',['Line','Amount'],[['Net profit',Pp(r.profit)],['Add back: depreciation and other non-cash',Pp(-n('1510'))],['Change in other current assets',Pp(-oA)],['Change in current liabilities',Pp(oL)],['Cash from operating activities',Pp(op)],['Purchase of fixed assets',Pp(inv)],['Cash from investing activities',Pp(inv)],['Loans and equity',Pp(fin)],['Cash from financing activities',Pp(fin)],['Net change in cash',Pp(op+inv+fin)],['Cash and bank at end',Pp(n('1000')+n('1010'))]],[1])}
+const s3=a=>({A:{1000:'Cash and cash equivalents',1010:'Cash and cash equivalents',1100:'Trade receivables',1500:'Property, plant and equipment',1510:'Property, plant and equipment'}[a.code]||'Other current assets',L:{2200:'Long-term borrowings',2000:'Trade payables'}[a.code]||'Other current liabilities',Q:a.code=='3000'?'Share capital':'Other equity',I:a.code=='4100'?'Other income':'Revenue from operations',E:{5000:'Cost of materials and purchases',5100:'Employee benefit expense',5400:'Depreciation'}[a.code]||'Other expenses'}[a.type]);
+function s3Rep(r,m,acc){const g=ty=>{const o={};acc.filter(a=>a.type==ty).forEach(a=>{const x=B.net(a,m);if(x)o[s3(a)]=(o[s3(a)]||0)+x});return Object.entries(o).map(([k,x])=>[k,Pp(x)])};return tbl('schedule_iii',['Schedule III line','Amount'],[['Balance sheet',''],['Equity and liabilities',''],...g('Q'),['Other equity: profit for the period',Pp(r.profit)],...g('L'),['Assets',''],...g('A'),['Statement of profit and loss',''],...g('I'),...g('E'),['Profit for the period',Pp(r.profit)]],[1])}
+function recCard(){const d=B.d();return B.can('write')?`<div class="card"><h3>Recurring journals</h3><div class="f" style="margin-bottom:14px"><label>Name<input id="rn"></label><label>Repeats<select id="re">${opts([['M','Monthly'],['Q','Quarterly'],['Y','Yearly']])}</select></label><label>First date<input id="rd" type="date" value="${today()}"></label><label>Debit<select id="rdr">${accOpts('5200')}</select></label><label>Credit<select id="rcr">${accOpts('1010')}</select></label><label>Amount (₹)<input id="ra"></label><button type="button" onclick="act(()=>{B.addRec({name:v('rn'),every:v('re'),next:v('rd'),dr:v('rdr'),cr:v('rcr'),amt:v('ra')});render()})">Save schedule</button></div>${tbl('recurring',['Name','Repeats','Next date','Debit','Credit','Amount'],(d.rec||[]).map(r=>[r.name,r.every,fd(r.next),r.dr,r.cr,Pp(Math.round(Number(r.amt)*100))]),[5])}<div class="m" style="margin-top:10px">Due schedules post automatically when you open the app.</div></div>`:''}
+
+function pgBank(){
+  const d=B.d(),w=B.can('write'),ac=(typeof ui.arg==='string'&&ui.arg)||'1010',b=(d.bank||[]).filter(x=>x.ac==ac),un=b.filter(x=>!x.m).reduce((s,x)=>s+x.amt,0);
+  return`
+    <div class="top">
+      <div>
+        <h1>Bank reconciliation</h1>
+        <div class="m">Import a CSV (date, description, amount or debit/credit) or OFX statement, match it to the ledger, and save rules for the rest.</div>
+      </div>
+      <label style="min-width:240px">Account<select onchange="go('bank',this.value)">${accOpts(ac,a=>a.type=='A')}</select></label>
+    </div>
+    <div class="card">
+      ${w?`<div class="row">
+        <input type="file" accept=".csv,.ofx,.qfx" onchange="readB(this,'${ac}')" style="max-width:300px">
+        <button type="button" class="o" onclick="act(()=>{notify(B.bankMatch('${ac}')+' matched',1)})">Auto-match</button>
+        <button type="button" class="o" onclick="act(()=>{notify(B.bankPost('${ac}')+' entries posted from rules',1)})">Post unmatched using rules</button>
+      </div>`:''}
+      <div class="m">Unreconciled amount: <strong class="mono">${inr(un)}</strong></div>
+    </div>
+    ${w?`<div class="card">
+      <h3>Saved rules</h3>
+      <div class="f">
+        <label>If description contains<input id="bk"></label>
+        <label>Post to account<select id="bc">${accOpts('5900')}</select></label>
+        <button type="button" onclick="act(()=>{B.bankRule({k:v('bk'),c:v('bc')});render()})">Save rule</button>
+      </div>
+      <div class="rule-list">${(d.rules||[]).map(r=>`<span class="rule-item">${esc(r.k)} → ${r.c}</span>`).join('')}</div>
+    </div>`:''}
+    <div class="card">${tbl('bank_statement',['Date','Description','Amount','Status'],b.map(x=>[fd(x.date),x.desc,Pp(x.amt),x.m?'Matched':'Unmatched']),[2])}</div>
+  `;
+}
+
+function readB(i,ac){const f=i.files[0];f&&f.text().then(t=>act(()=>{notify(B.bankImport(t,ac)+' new transactions imported',1)}))}
+
+function pgPar(){
+  const d=B.d(),w=B.can('write'),ag=k=>B.ageing(k).sort((a,b)=>b.tot-a.tot).map(x=>[x.name,...x.b.map(Pp),Pp(x.tot)]),H=['Party','Not due','1-30 days','31-60 days','61-90 days','Over 90','Outstanding'],s=typeof ui.arg==='string'?ui.arg:'',nc=[1,2,3,4,5,6];
+  return`
+    <div class="top">
+      <div>
+        <h1>Customers, vendors &amp; ageing</h1>
+        <div class="m">Parties are added when you use their name on a voucher. Receipts and payments settle the oldest invoices first.</div>
+      </div>
+    </div>
+    ${w?`<div class="card">
+      <h3>Add party</h3>
+      <div class="f">
+        <label>Name<input id="pn"></label>
+        <label>GSTIN<input id="pg"></label>
+        <label>Type<select id="pk">${opts([['C','Customer'],['V','Vendor']])}</select></label>
+        <button type="button" onclick="act(()=>{B.addParty({name:v('pn'),gstin:v('pg').toUpperCase(),kind:v('pk')});render()})">Add party</button>
+      </div>
+    </div>`:''}
+    <div class="card"><h3>Receivables ageing</h3>${tbl('receivables_ageing',H,ag('R'),nc)}</div>
+    <div class="card"><h3>Payables ageing</h3>${tbl('payables_ageing',H,ag('P'),nc)}</div>
+    <div class="card">
+      <h3>Party statement</h3>
+      <label style="max-width:360px;margin-bottom:14px">Party<select onchange="go('par',this.value)"><option value="">Choose a party</option>${opts((d.par||[]).map(p=>[p.name,p.name+' ('+(p.kind=='C'?'customer':'vendor')+')']),s)}</select></label>
+      ${s?tbl('statement',['Date','Entry','Type','Narration','Amount'],d.entries.filter(e=>e.party==s&&e.ka).map(e=>[fd(e.date),e.no,VT[e.type],e.narr||'',Pp(e.ka)]),[4]):''}
+    </div>
+  `;
+}
+
+function pgTds(){
+  const d=B.d(),w=B.can('write'),te=d.entries.filter(e=>e.meta&&e.meta.sec),t=B.bal()['2120']||{dr:0,cr:0};
+  return`
+    <div class="top">
+      <div>
+        <h1>TDS &amp; GSTR-2B</h1>
+        <div class="m">TDS sections, rates and thresholds sit in Period lock &amp; tax rules; confirm them with your CA. Purchase vouchers deduct TDS automatically once a threshold is crossed.</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>TDS working paper</h3>
+      ${tbl('tds_working_paper',['Quarter','Date','Party','Section','Taxable','TDS'],te.map(e=>['Q'+(((+e.date.slice(5,7)+8)%12/3|0)+1),fd(e.date),e.party||'',e.meta.sec,Pp(e.meta.tx),Pp(e.meta.tds)]),[4,5])}
+      <div class="m" style="margin-top:10px">TDS payable now: <strong class="mono">${inr(t.cr-t.dr)}</strong></div>
+    </div>
+    ${w?`<div class="card">
+      <h3>Pay TDS (challan)</h3>
+      <div class="f">
+        <label>Amount (₹)<input id="tp"></label>
+        <label>Challan no.<input id="tc"></label>
+        <label>Date<input id="tdt" type="date" value="${today()}"></label>
+        <label>Paid from<select id="tb">${accOpts('1010',a=>['1000','1010'].includes(a.code))}</select></label>
+        <button type="button" onclick="act(()=>{B.tdsPay({amt:v('tp'),ch:v('tc'),date:v('tdt'),bank:v('tb')});render()})">Record challan</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>TDS deducted by a customer</h3>
+      <div class="f">
+        <label>Amount (₹)<input id="rp"></label>
+        <label>Customer<input id="rpp"></label>
+        <label>Date<input id="rdt" type="date" value="${today()}"></label>
+        <button type="button" onclick="act(()=>{B.tdsPay({rec:1,amt:v('rp'),party:v('rpp'),date:v('rdt')});render()})">Record</button>
+      </div>
+    </div>`:''}
+    <div class="card">
+      <h3>GSTR-2B reconciliation</h3>
+      ${w?`<div class="row">
+        <input type="file" accept=".json" onchange="readG(this)" style="max-width:300px">
+        <span class="m">Upload the JSON file from the GST portal. Purchase vouchers need the supplier GSTIN and invoice number to match.</span>
+      </div>`:''}
+      ${tbl('gstr2b_match',['GSTIN','Invoice','Status','Taxable','Tax'],B.g2bMatch(),[3,4])}
+    </div>
+  `;
+}
+
+function readG(i){const f=i.files[0];f&&f.text().then(t=>act(()=>{notify(B.g2bImport(t)+' invoices imported',1)}))}
+
+function tally(x){const dc=new DOMParser().parseFromString(x,'text/xml'),r=[],q=(e,t)=>(e.getElementsByTagName(t)[0]||{}).textContent||'',dt=s=>s.slice(0,4)+'-'+s.slice(4,6)+'-'+s.slice(6,8);
+[...dc.getElementsByTagName('VOUCHER')].forEach((v,i)=>{const d=dt(q(v,'DATE')),ref=(q(v,'VOUCHERNUMBER')||'V')+'-'+i;[...v.getElementsByTagName('ALLLEDGERENTRIES.LIST'),...v.getElementsByTagName('LEDGERENTRIES.LIST')].forEach(e=>{const a=parseFloat(q(e,'AMOUNT'));if(a)r.push([ref,d,q(e,'LEDGERNAME'),a<0?-a:'',a>0?a:'',q(v,'NARRATION')])})});
+const y=+today().slice(0,4),fs=(+today().slice(5,7)>=4?y:y-1)+'-04-01';[...dc.getElementsByTagName('LEDGER')].forEach(l=>{const a=parseFloat(q(l,'OPENINGBALANCE'))||0;if(a)r.push(['TALLY-OB',fs,q(l,'NAME')||l.getAttribute('NAME'),a<0?-a:'',a>0?a:'','Opening balance'])});return csv(['ref','date','account','debit','credit','narration'],r)}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    if(ui.dlg){dlgDone(0)}
+    else if(ui.navOpen){toggleNav(false)}
+  }
+});
+
+render();
+  </script>
+</body>
+</html>
